@@ -1,0 +1,18 @@
+saltvault status OK
+verified and unpacked f_a4437180861a4401 cartoon-cast-studio.zip 60452342 8bc8ee532340b08c336d4d35303aa32463402db74292f615aa16236ff2600158
+verified and unpacked f_14bd2b8ce0334a32 zelva-skill.zip 2941516 b148307d8bcbc226bb722f384c8322c325cc601099f3bcdfee4940d3ba489577
+verified and unpacked f_4eec080e416b41f7 claude-animated-shorts-main.zip 18395638 15473d69f78e5d9b668a4d78c96a8449bbdd1e2a51aeaf8ac39ecb48aaa9e571
+# Speed test (GitHub-hosted runner)
+
+- Linux-7.0.0-1020-azure-x86_64-with-glibc2.39, 4 CPU, node v22.23.5
+- doctor exit 0 
+- film used: a packaged film (declared duration 4 s, 1 candidates)
+- gate exit 0
+- 960x540@30: 120 frames, 4.00 s film in 54 s = 13.4 s per film second
+- 1920x1080@30: 120 frames, 4.00 s film in 213 s = 53.3 s per film second
+- slicing: 60 + 60 frames joined = 120, full = 120, worst-frame PSNR joined vs full = 43.298244 dB
+- --jobs 2 at 540p30: 13.5 s per film second
+- --jobs 4 at 540p30: 13.4 s per film second
+
+10-minute film at 1080p30 on one job: 8.9 h. In 20 parallel slices: about 27 min plus setup.
+uploaded and re-downloaded OK f_9fd127b326744bf1 speedtest.md
