@@ -27,7 +27,7 @@
    "id": "P3",
    "name": "Faces, proportions, tint, cast",
    "status": "blocked",
-   "notes": "Done: castgen/faces.py (11 expressions, reviewed) and tint.py (synthetic unit test only). Not done: proportions, 8 characters, crowd, fit to painter. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
+   "notes": "Faces redrawn 2026-12-31 to Victor's expression chart: 36 expressions, unit tests, sheets in docs/reviews (stand-in head). Done: tint.py (synthetic unit test only). Not done: proportions, 8 characters, crowd, fit to painter. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
   },
   {
    "id": "P4",
@@ -95,7 +95,7 @@
    "id": "P3",
    "title": "Faces, proportions, tint, cast",
    "status": "blocked",
-   "notes": "Done: castgen/faces.py (11 expressions, reviewed) and tint.py (synthetic unit test only). Not done: proportions, 8 characters, crowd, fit to painter. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
+   "notes": "Faces redrawn 2026-12-31 to Victor's expression chart: 36 expressions, unit tests, sheets in docs/reviews (stand-in head). Done: tint.py (synthetic unit test only). Not done: proportions, 8 characters, crowd, fit to painter. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
   },
   {
    "id": "P4",
@@ -144,8 +144,8 @@
   "P1"
  ],
  "next_steps": [
-  "Victor: allow *.blob.core.windows.net in the builder's network settings, or attach cartoon-cast-studio.zip to the chat",
-  "Then: encrypted-artifact fetch, read the package, resume at P0 reading and P2"
+  "Victor: attach cartoon-cast-studio.zip to the chat, or allow *.blob.core.windows.net in the builder's network settings",
+  "Then: fit the new faces to the painter's head (P2/P3), extend the painter FACES list by overlay, resume the queue"
  ],
  "decisions": [
   "blood-cast in the prompt is a typo for blockcast; block-reel is blockreel",
@@ -153,7 +153,10 @@
   "Vault prompt copy restores the vault and Telegram values; the GitHub token stays redacted (not an Actions secret)",
   "Do not replace CCS with an own renderer (the previous run did)",
   "Render plan: 1080p30, 20 slices, jobs 1",
-  "Test story is a placeholder niche: keke-envelope"
+  "Test story is a placeholder niche: keke-envelope",
+  "Faces: chart used as reference only, all shapes drawn from scratch; chart not committed",
+  "Faces: 25 named expressions plus engine and story names; heavier ink on dark skin",
+  "Did not move the CCS package through a public branch again (section 3.2)"
  ],
  "known_issues": [
   "saltvault get fails on a stale message id; scripts/vault.py falls back to the caption",
@@ -192,6 +195,6 @@
    "/inkcast/reviews"
   ]
  },
- "last_updated": "2026-12-31T07:00:00Z",
- "last_session_note": "All work not needing the package source is done; see next_steps"
+ "last_updated": "2026-12-31T08:00:00Z",
+ "last_session_note": "Faces redrawn; everything else needs the unread package"
 }
