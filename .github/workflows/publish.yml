@@ -1,0 +1,49 @@
+name: publish
+on:
+  workflow_call:
+    inputs:
+      episode: {type: string, required: true}
+permissions: {contents: write}
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency: {group: saltvault, cancel-in-progress: false}
+    env:
+      EP: ${{ inputs.episode }}
+      GH_TOKEN: ${{ github.token }}
+      SALTVAULT_URL: https://saltvault.motionssalt.workers.dev
+      SALTVAULT_API_KEY: ${{ secrets.SALTVAULT_API_KEY }}
+      TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+      TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with: {name: final, path: out}
+      - name: GitHub release (never overwrites)
+        run: |
+          n=1; while gh release view "ep-$EP-v$n" >/dev/null 2>&1; do n=$((n+1)); done
+          echo "TAG=ep-$EP-v$n" >> $GITHUB_ENV
+          gh release create "ep-$EP-v$n" "out/$EP.mp4" out/contact.jpg out/qa.json --title "$EP v$n" --notes "Rendered by the render workflow. QA report attached."
+      - name: SaltVault upload (sequential)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          {
+          bash scripts/install_vault.sh
+          cp out/$EP.mp4 "out/$EP-$TAG.mp4"
+          VAULT_TAG=$TAG python3 scripts/vault_put.py "/blockcast/renders/$EP" "out/$EP-$TAG.mp4"
+          VAULT_TAG=$TAG python3 scripts/vault_put.py "/blockcast/audio" out/voice.wav out/mix.wav
+          VAULT_TAG=$TAG python3 scripts/vault_put.py "/blockcast/plans" out/plan.tar.gz
+          VAULT_TAG=$TAG python3 scripts/vault_put.py "/blockcast/reviews" out/contact.jpg out/qa.json
+          tar -czf /tmp/blockcast-cast-world.tar.gz cast bc/character.py bc/world.py
+          VAULT_TAG=$TAG python3 scripts/vault_put.py "/blockcast/assets" /tmp/blockcast-cast-world.tar.gz
+          } 2>&1 | tee /tmp/publish.log
+      - if: always()
+        run: |
+          python3 scripts/ci_log.py /tmp/publish.log publish || true
+          if [ -f docs/VAULT_INDEX.md ]; then
+            git config user.name blockcast-bot; git config user.email bot@users.noreply.github.com
+            python3 scripts/guard.py && git add docs/VAULT_INDEX.md && git commit -m "vault index: $EP" && git pull --rebase -q && git push -q || true
+          fi
