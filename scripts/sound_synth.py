@@ -68,7 +68,7 @@ def trim(path, goal=-14.0):
     os.replace(path, src)
     for _ in range(4):
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af",
-                        f"volume={gain}dB,alimiter=limit=0.79:level=false", "-ar", str(RATE), path], check=True)
+                        f"volume={gain}dB,alimiter=limit=0.71:level=false", "-ar", str(RATE), path], check=True)
         error = goal - check(path)[0]["lufs"]
         if abs(error) <= 0.3:
             break
