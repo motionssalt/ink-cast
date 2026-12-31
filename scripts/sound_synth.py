@@ -4,6 +4,8 @@ two-pass loudness to -14 LUFS / -1.5 dBTP. Usage: sound_synth.py episodes/<id>""
 import json, os, re, subprocess, sys, wave
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 RATE = 48000
 CHORDS = {"calm": [(57, 60, 64), (53, 57, 60), (48, 52, 55), (55, 59, 62)],
           "tense": [(45, 48, 51), (44, 48, 51), (45, 48, 52), (43, 46, 50)],
@@ -56,6 +58,22 @@ def mix(voice, music, out):
     second = (f"{graph},{target}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
               f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true[o]")
     subprocess.run(args + [second, "-map", "[o]", "-ar", str(RATE), out], capture_output=True, check=True)
+    trim(out)
+
+
+def trim(path, goal=-14.0):
+    """The true-peak ceiling can leave loudnorm short of the goal: add gain into a limiter and re-measure."""
+    from qa import check
+    gain, src = 0.0, path + ".src.wav"
+    os.replace(path, src)
+    for _ in range(4):
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-af",
+                        f"volume={gain}dB,alimiter=limit=0.79:level=false", "-ar", str(RATE), path], check=True)
+        error = goal - check(path)[0]["lufs"]
+        if abs(error) <= 0.3:
+            break
+        gain += error
+    os.remove(src)
 
 
 if __name__ == "__main__":

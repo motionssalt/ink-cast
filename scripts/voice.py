@@ -4,7 +4,7 @@ Writes build/voice.wav, build/lines.json and build/transcript.json (word times).
 import asyncio, json, os, re, subprocess, sys, wave
 
 RATE = 48000
-PAUSE_SAME, PAUSE_CHANGE, PAUSE_BEAT = 0.22, 0.38, 0.9
+PAUSE_SAME, PAUSE_CHANGE, PAUSE_BEAT = 0.16, 0.28, 0.7
 
 
 def parse(text):
