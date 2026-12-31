@@ -23,8 +23,8 @@
       "id": "P2",
       "name": "Painter, faces, rig",
       "status": "in_progress",
-      "notes": "Local gate passed 300 frames for the initial clip and 150 for the corrected preview. An actual engine still verified tinted hands, heads and white eyes. Initial framing cropped feet; wider camera applied. Full corrected clip has not yet been inspected.",
-      "next_action": "Verify the corrected preview duration, image framing and publish evidence before opening P3."
+      "notes": "Actions run 52960957474 successfully published the first 10-second, 300-frame preview and an explicit rig PASS to previews. Local engine still separately verifies the hand inset and eye whites. Initial render crops feet; the corrected camera passes the local rig gate but its full clip is not yet approved.",
+      "next_action": "Inspect corrected full preview and update P2 before cast style lock."
     },
     {
       "id": "P3",
@@ -102,8 +102,8 @@
       "id": "P2",
       "title": "Painter, faces, rig",
       "status": "in_progress",
-      "notes": "Local gate passed 300 frames for the initial clip and 150 for the corrected preview. An actual engine still verified tinted hands, heads and white eyes. Initial framing cropped feet; wider camera applied. Full corrected clip has not yet been inspected.",
-      "next_action": "Verify the corrected preview duration, image framing and publish evidence before opening P3."
+      "notes": "Actions run 52960957474 successfully published the first 10-second, 300-frame preview and an explicit rig PASS to previews. Local engine still separately verifies the hand inset and eye whites. Initial render crops feet; the corrected camera passes the local rig gate but its full clip is not yet approved.",
+      "next_action": "Inspect corrected full preview and update P2 before cast style lock."
     },
     {
       "id": "P3",
@@ -166,8 +166,9 @@
     "P1"
   ],
   "next_steps": [
-    "Verify both encrypted vendor inputs and the hand palette on GitHub Actions.",
-    "Verify the first 10-second render, then resume style lock and the remaining episode gates in order."
+    "Finish full source and reference craft review (P0); setup and Actions smoke have passed.",
+    "Inspect and publish the corrected wide-frame walking preview before signing off P2, then complete P3 style lock.",
+    "Keep keke-envelope asset-closure, still, final review and publishing gates false until verified."
   ],
   "decisions": [
     "blood-cast in the prompt is a typo for blockcast; block-reel is blockreel",
@@ -211,7 +212,7 @@
         "final_review_done": false
       }
     },
-    "first_render_done": false
+    "first_render_done": true
   },
   "vault": {
     "folders": [
@@ -223,6 +224,6 @@
       "/inkcast/reviews"
     ]
   },
-  "last_updated": "2026-12-31T12:09:33+00:00",
-  "last_session_note": "Both vendor archives and runtime prerequisites passed GitHub CI. Local CCS gate passed and the hand tint is visible in an engine still. Framing adjusted and full corrected preview rendering."
+  "last_updated": "2026-12-31T12:11:40+00:00",
+  "last_session_note": "First walking preview verified on the previews branch: 10.00 seconds, 960x540 at 30 fps, 300 frames, guard and rig gate PASS. Corrected framing render is not yet verified. The full episode is unfinished."
 }

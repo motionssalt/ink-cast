@@ -56,3 +56,6 @@
 ## 2026-12-31T12:09:33+00:00: runtime CI and local rig evidence
 - GitHub Actions 52961579245 passed unit tests, guard, strict decryption of both encrypted inputs, effects inventory and runtime prerequisites.
 - Installed pinned headless Chrome 131.0.1 privately with software GL. Local gate passed 300 frames, and the 4.5 s still shows brown head and hand colors, intact ink and white eyes. The old camera cropped the feet on the 540p canvas; widened then introduced a slight push after the greeting. Corrected 15 fps preview gate passed 150 frames. Rendering and publication still require verification.
+
+## 2026-12-31T12:11:40+00:00: first preview published
+- Actions run 52960957474 succeeded and pushed e6e22b9 to previews. Verified the committed MP4 with ffprobe: 960x540, 30 fps, 300 frames, exactly 10.00 s, 294185 bytes; committed rig gate and preview status both PASS. This first proof precedes the framing and hand-overlay update. The corrected clip was not yet verified, so P2 remains in progress and no style or episode approval is implied.
