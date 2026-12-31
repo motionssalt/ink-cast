@@ -19,7 +19,8 @@ jobs:
       - run: |
           set -o pipefail
           bash scripts/archive_old.sh 2>&1 | tee /tmp/run.log
-      - run: bash scripts/ci_commit.sh "vault: old-run archives verified" docs/VAULT_INDEX.md
+      - run: |
+          bash scripts/ci_commit.sh "vault: old-run archives verified" docs/VAULT_INDEX.md
       - if: always()
         run: |
           [ -f /tmp/run.log ] && python3 scripts/ci_log.py /tmp/run.log archive
