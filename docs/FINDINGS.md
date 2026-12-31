@@ -39,3 +39,5 @@
 ## 2026-12-31 session 6: new prompt with section 3.2 vendor clause
 - The prompt attached to this session explicitly authorises committing AES-256 encrypted vendor/ccs.tar.gz.gpg and vendor/ccs-sfx.tar.gz.gpg. The prompt stored earlier had no such clause, which is why sessions 2 to 5 did not. It supersedes their decisions. No more variable or artifact handovers are needed: the builder decrypts from git.
 - CCS_PASSPHRASE (new, random) set as an Actions secret; vendor.yml stores a copy in vault /inkcast/keys. guard.py now allows exactly those two paths and checks the GnuPG header.
+- Vendor run 52946152753 passed (vendor/ccs.tar.gz.gpg, 24.8 MB; no separate sfx zip). Package decrypts in the builder.
+- Builder renders: @sparticuz chromium starts with --no-sandbox but one software-GL core does not finish a still in 250 s. Painter takes about 80 s per character on that core. So renders run in preview.yml and come back on branch `previews`.

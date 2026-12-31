@@ -59,6 +59,6 @@ def check(root=".", ccs_dir=None):
 
 
 if __name__ == "__main__":
-    bad = check(".", os.environ.get("CCS_DIR", "/tmp/ccs"))
+    bad = check(sys.argv[1] if len(sys.argv) > 1 else ".", os.environ.get("CCS_DIR", "/tmp/ccs"))
     print("\n".join(bad) or "guard: OK")
     sys.exit(1 if bad else 0)
