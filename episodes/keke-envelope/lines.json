@@ -1,0 +1,254 @@
+[
+ {
+  "beat": "B1 hook",
+  "who": "AMARA",
+  "text": "Mummy. The envelope is not in the bag.",
+  "start": 0.0,
+  "end": 2.976
+ },
+ {
+  "beat": "B1 hook",
+  "who": "MAMA",
+  "text": "Don't play with me, Amara. Look again.",
+  "start": 3.256,
+  "end": 6.664
+ },
+ {
+  "beat": "B1 hook",
+  "who": "AMARA",
+  "text": "I have looked three times. It is gone.",
+  "start": 6.944,
+  "end": 9.944
+ },
+ {
+  "beat": "B2 stakes",
+  "who": "NARRATOR",
+  "text": "Inside that envelope were eleven months of early mornings. Every tomato Mama sold, every change she did not spend. Tomorrow was the last day to pay Amara's school fees.",
+  "start": 10.644,
+  "end": 19.572
+ },
+ {
+  "beat": "B2 stakes",
+  "who": "MAMA",
+  "text": "We had it when we entered the keke. I touched it. I know I touched it.",
+  "start": 19.852,
+  "end": 24.964
+ },
+ {
+  "beat": "B2 stakes",
+  "who": "AMARA",
+  "text": "The yellow keke. The driver had a red cap.",
+  "start": 25.244,
+  "end": 28.364
+ },
+ {
+  "beat": "B3 search",
+  "who": "NARRATOR",
+  "text": "There are many yellow kekes in this town. There are many red caps. Amara started counting at the bus stop.",
+  "start": 29.064,
+  "end": 35.448
+ },
+ {
+  "beat": "B3 search",
+  "who": "AMARA",
+  "text": "Excuse me sir, did you carry a woman with two baskets this morning?",
+  "start": 35.728,
+  "end": 39.376
+ },
+ {
+  "beat": "B3 search",
+  "who": "DAYO",
+  "text": "Red cap? That is Baba Sule. My sister, forget that money.",
+  "start": 39.656,
+  "end": 44.384
+ },
+ {
+  "beat": "B3 search",
+  "who": "AMARA",
+  "text": "Why?",
+  "start": 44.664,
+  "end": 46.536
+ },
+ {
+  "beat": "B3 search",
+  "who": "DAYO",
+  "text": "A man that drives all day and still has no new tyre? If he sees money, he will not see you again.",
+  "start": 46.816,
+  "end": 52.0
+ },
+ {
+  "beat": "B4 doubt",
+  "who": "MAMA",
+  "text": "Let us go home.",
+  "start": 52.7,
+  "end": 54.572
+ },
+ {
+  "beat": "B4 doubt",
+  "who": "AMARA",
+  "text": "And tell the school what?",
+  "start": 54.852,
+  "end": 56.724
+ },
+ {
+  "beat": "B4 doubt",
+  "who": "MAMA",
+  "text": "That we are not people who chase what is finished.",
+  "start": 57.004,
+  "end": 59.764
+ },
+ {
+  "beat": "B4 doubt",
+  "who": "AMARA",
+  "text": "You woke at four o'clock for that money. It is not finished.",
+  "start": 60.044,
+  "end": 63.788
+ },
+ {
+  "beat": "B5 turn",
+  "who": "NARRATOR",
+  "text": "Evening came. The market closed. And a tired engine coughed its way up the street.",
+  "start": 64.488,
+  "end": 70.056
+ },
+ {
+  "beat": "B5 turn",
+  "who": "BABA SULE",
+  "text": "Madam! Two baskets! Since morning I am looking for you!",
+  "start": 70.336,
+  "end": 75.184
+ },
+ {
+  "beat": "B5 turn",
+  "who": "DAYO",
+  "text": "See him. He has come to collect another fare.",
+  "start": 75.464,
+  "end": 78.464
+ },
+ {
+  "beat": "B5 turn",
+  "who": "BABA SULE",
+  "text": "I saw your wrapper thread on my seat, but I did not see anything you forgot. My neighbour said you were crying. So tell me. What did you lose?",
+  "start": 78.744,
+  "end": 87.84
+ },
+ {
+  "beat": "B5 turn",
+  "who": "MAMA",
+  "text": "An envelope. Brown. With everything inside.",
+  "start": 88.12,
+  "end": 92.224
+ },
+ {
+  "beat": "B6 the inside of the keke",
+  "who": "NARRATOR",
+  "text": "Baba Sule's face changed. Eight other people had sat on that seat since morning.",
+  "start": 92.924,
+  "end": 97.436
+ },
+ {
+  "beat": "B6 the inside of the keke",
+  "who": "BABA SULE",
+  "text": "Enter. Check it yourself. I don't want anybody to say I hid it.",
+  "start": 97.716,
+  "end": 103.044
+ },
+ {
+  "beat": "B6 the inside of the keke",
+  "who": "AMARA",
+  "text": "Under the seat... only dust.",
+  "start": 103.324,
+  "end": 105.436
+ },
+ {
+  "beat": "B6 the inside of the keke",
+  "who": "AMARA",
+  "text": "The side pocket... an old receipt.",
+  "start": 105.596,
+  "end": 108.02
+ },
+ {
+  "beat": "B6 the inside of the keke",
+  "who": "DAYO",
+  "text": "I told you.",
+  "start": 108.3,
+  "end": 110.172
+ },
+ {
+  "beat": "B6 the inside of the keke",
+  "who": "AMARA",
+  "text": "Wait. The back seat is loose.",
+  "start": 110.452,
+  "end": 112.972
+ },
+ {
+  "beat": "B6 the inside of the keke",
+  "who": "BABA SULE",
+  "text": "That seat has been loose since rainy season.",
+  "start": 113.252,
+  "end": 115.916
+ },
+ {
+  "beat": "B6 the inside of the keke",
+  "who": "AMARA",
+  "text": "There is something yellow with mud... no. It's brown. Mummy. Mummy, it's brown!",
+  "start": 116.196,
+  "end": 122.244
+ },
+ {
+  "beat": "B7 payoff",
+  "who": "MAMA",
+  "text": "Count it. No. Don't count it here. Give it to me.",
+  "start": 122.944,
+  "end": 128.056
+ },
+ {
+  "beat": "B7 payoff",
+  "who": "NARRATOR",
+  "text": "It was all there.",
+  "start": 128.336,
+  "end": 130.208
+ },
+ {
+  "beat": "B7 payoff",
+  "who": "MAMA",
+  "text": "Baba, take something. Please.",
+  "start": 130.488,
+  "end": 133.512
+ },
+ {
+  "beat": "B7 payoff",
+  "who": "BABA SULE",
+  "text": "Madam, use it for the girl. If you want to give me something, tell this young man that my tyre is old because my daughter is also in school.",
+  "start": 133.792,
+  "end": 141.352
+ },
+ {
+  "beat": "B7 payoff",
+  "who": "DAYO",
+  "text": "Baba... I did not know.",
+  "start": 141.632,
+  "end": 143.96
+ },
+ {
+  "beat": "B7 payoff",
+  "who": "BABA SULE",
+  "text": "You did not ask.",
+  "start": 144.24,
+  "end": 146.112
+ },
+ {
+  "beat": "B8 button",
+  "who": "AMARA",
+  "text": "Mummy, tomorrow, can we take his keke?",
+  "start": 146.812,
+  "end": 149.62
+ },
+ {
+  "beat": "B8 button",
+  "who": "MAMA",
+  "text": "Tomorrow, and every day. But this time, the envelope stays inside my wrapper.",
+  "start": 149.9,
+  "end": 154.988
+ }
+]
