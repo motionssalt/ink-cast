@@ -3,14 +3,14 @@
   "repo": "motionssalt/ink-cast",
   "goal": "AI-directed 2D ink-cartoon long-form story videos rendered on GitHub Actions, using CCS as an overlay base; engine plus one test episode",
   "status": "in_progress",
-  "current_phase": "P0",
+  "current_phase": "P2",
   "phases": [
     {
       "id": "P0",
       "name": "Setup and sources",
       "status": "in_progress",
-      "notes": "Live vault verified; original CCS and both MIT archives retrieved with indexed SHA-256. Full effects were nested in the original ZIP. Both encrypted vendor inputs reconstruct the original tree byte-for-byte locally.",
-      "next_action": "Verify both vendor files on Actions and finish source/reference review."
+      "notes": "Both vendor archives, effects library and runtime doctor passed Actions run 52961579245. Original package and both reference archives were retrieved with checksum verification. Remaining source/craft review is not signed off.",
+      "next_action": "Finish complete source and reference craft review; setup and runtime checks already passed."
     },
     {
       "id": "P1",
@@ -23,8 +23,8 @@
       "id": "P2",
       "name": "Painter, faces, rig",
       "status": "in_progress",
-      "notes": "PNG overlay, tinted head and recipe-based hand inset pass local checks; pre-inset preview Actions run 52960957474 was dispatched.",
-      "next_action": "Verify the current hand inset and first walking clip on Actions."
+      "notes": "Local gate passed 300 frames for the initial clip and 150 for the corrected preview. An actual engine still verified tinted hands, heads and white eyes. Initial framing cropped feet; wider camera applied. Full corrected clip has not yet been inspected.",
+      "next_action": "Verify the corrected preview duration, image framing and publish evidence before opening P3."
     },
     {
       "id": "P3",
@@ -88,8 +88,8 @@
       "id": "P0",
       "title": "Setup and sources",
       "status": "in_progress",
-      "notes": "Live vault verified; original CCS and both MIT archives retrieved with indexed SHA-256. Full effects were nested in the original ZIP. Both encrypted vendor inputs reconstruct the original tree byte-for-byte locally.",
-      "next_action": "Verify both vendor files on Actions and finish source/reference review."
+      "notes": "Both vendor archives, effects library and runtime doctor passed Actions run 52961579245. Original package and both reference archives were retrieved with checksum verification. Remaining source/craft review is not signed off.",
+      "next_action": "Finish complete source and reference craft review; setup and runtime checks already passed."
     },
     {
       "id": "P1",
@@ -102,8 +102,8 @@
       "id": "P2",
       "title": "Painter, faces, rig",
       "status": "in_progress",
-      "notes": "PNG overlay, tinted head and recipe-based hand inset pass local checks; pre-inset preview Actions run 52960957474 was dispatched.",
-      "next_action": "Verify the current hand inset and first walking clip on Actions."
+      "notes": "Local gate passed 300 frames for the initial clip and 150 for the corrected preview. An actual engine still verified tinted hands, heads and white eyes. Initial framing cropped feet; wider camera applied. Full corrected clip has not yet been inspected.",
+      "next_action": "Verify the corrected preview duration, image framing and publish evidence before opening P3."
     },
     {
       "id": "P3",
@@ -223,6 +223,6 @@
       "/inkcast/reviews"
     ]
   },
-  "last_updated": "2026-12-31T12:05:39+00:00",
-  "last_session_note": "Restored private engine and references access. Found effects nested in original vault ZIP, split them into their encrypted vendor archive, and verified a byte-exact reassembly. Added head/hand color coordination; Actions evidence pending."
+  "last_updated": "2026-12-31T12:09:33+00:00",
+  "last_session_note": "Both vendor archives and runtime prerequisites passed GitHub CI. Local CCS gate passed and the hand tint is visible in an engine still. Framing adjusted and full corrected preview rendering."
 }

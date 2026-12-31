@@ -1,7 +1,9 @@
 // Walking skeleton (P2): two of our characters, one walks in and talks, one reacts.
 const LT={L:[.7,-.55],warm:'255,214,150',amb:'#5a3a7a',am:.55,wm:.4,rim:5,sh:[-1.1,.32,.5,7],shc:'#2a1c4a'};
 SCN.push({a:0,z:10,draw(t){
-  const g=900,k=.95,cam={x:960,y:560,z:KF(t,[[0,1],[5,1],[7,1.14]])};
+  // Keep both feet in frame on the small canvas; push in after the greeting lands.
+  const g=900,k=.95,cam={x:KF(t,[[0,800],[3.4,800],[5.2,1000,eo]]),y:640,
+    z:KF(t,[[0,.62],[3.4,.62],[5.2,.71,eo]])};
   b.fillStyle=LG(b,0,0,0,900,[[0,'#cfe0e4'],[1,'#f6e3c0']]);BIG(b);
   sv();VIEW(cam.x,cam.y,cam.z);
   solid(poly([[-900,g-60],[2900,g-60],[2900,1700],[-900,1700]]),LG(b,0,g-60,0,1300,[[0,'#d9b98a'],[1,'#8a6a4e']]));

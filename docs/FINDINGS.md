@@ -52,3 +52,7 @@
 - Both reference ZIPs also matched their indexed SHA-256 after falling back from stale message pointers. No private reference frames were published.
 - The hand is runtime ink rather than a painter image. An inset uses the recipe skin inside the existing hand silhouette; no changes to limbs, joints, lighting or collision geometry. A synthetic anchor test, preparation against the real private source, Node syntax, 28 unit tests, and the guard passed locally.
 - GitHub Actions CI run 52960947727 passed following the earlier tint and preview-log fix. The previous brown-envelope release asset digest matches its existing vault master; it is not the planned keke-envelope episode.
+
+## 2026-12-31T12:09:33+00:00: runtime CI and local rig evidence
+- GitHub Actions 52961579245 passed unit tests, guard, strict decryption of both encrypted inputs, effects inventory and runtime prerequisites.
+- Installed pinned headless Chrome 131.0.1 privately with software GL. Local gate passed 300 frames, and the 4.5 s still shows brown head and hand colors, intact ink and white eyes. The old camera cropped the feet on the 540p canvas; widened then introduced a slight push after the greeting. Corrected 15 fps preview gate passed 150 frames. Rendering and publication still require verification.
