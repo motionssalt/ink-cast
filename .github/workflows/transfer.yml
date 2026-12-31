@@ -1,0 +1,29 @@
+name: transfer
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: saltvault, cancel-in-progress: false}
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SALTVAULT_URL: https://saltvault.motionssalt.workers.dev
+      SALTVAULT_API_KEY: ${{ secrets.SALTVAULT_API_KEY }}
+      TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+      TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+      TRANSFER_PASSPHRASE: ${{ secrets.TRANSFER_PASSPHRASE }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail
+          bash scripts/fetch_ccs.sh 2>&1 | tee /tmp/run.log
+          tar -czf - -C /tmp ccs | gpg --batch --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 -o /tmp/blob.gpg 3<<<"$TRANSFER_PASSPHRASE"
+          mkdir /tmp/t && cd /tmp/t && git init -q && split -b 45m /tmp/blob.gpg part.
+          git add part.* && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "temporary encrypted transfer"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/tmp-transfer
+          echo "pushed $(stat -c %s /tmp/blob.gpg) encrypted bytes" | tee -a /tmp/run.log
+      - if: always()
+        run: |
+          [ -f /tmp/run.log ] && python3 scripts/ci_log.py /tmp/run.log transfer
