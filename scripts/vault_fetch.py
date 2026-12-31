@@ -19,8 +19,8 @@ def direct_get(entries, out):
     space = client._get_ready_space(None)
     cid, ah = str(space["tg_channel_id"]), space.get("tg_access_hash")
 
-    def work(backend, guard):
-        msgs = backend.list_channel_messages(cid, ah)
+    async def work(backend, guard):
+        msgs = await backend.list_channel_messages(cid, ah)
         print("channel messages:", len(msgs), sorted(msgs[0]) if msgs else [])
         for f, name in entries:
             found = None
@@ -35,7 +35,7 @@ def direct_get(entries, out):
                 found = f["parts"][0]["msg_id"] >> 20
             dest = os.path.join(out, name)
             try:
-                backend.download_message_to_file(tg_channel_id=cid, tg_access_hash=ah, tg_message_id=int(found),
+                await backend.download_message_to_file(tg_channel_id=cid, tg_access_hash=ah, tg_message_id=int(found),
                     out_path=__import__("pathlib").Path(dest), expected_size=f["size"], resume_offset=0,
                     should_abort=guard.should_abort)
             except Exception as e:
