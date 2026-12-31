@@ -1,0 +1,1413 @@
+{
+ "title": "The Brown Envelope",
+ "fps": 30,
+ "voices": {
+  "narrator": {
+   "voice": "en-NG-AbeoNeural",
+   "rate": "-4%",
+   "pitch": "-4Hz"
+  },
+  "mama": {
+   "voice": "en-NG-EzinneNeural",
+   "pitch": "-6Hz"
+  },
+  "adaeze": {
+   "voice": "en-NG-EzinneNeural",
+   "pitch": "+28Hz",
+   "rate": "+4%"
+  },
+  "bisi": {
+   "voice": "en-KE-AsiliaNeural",
+   "pitch": "+6Hz",
+   "rate": "+6%"
+  },
+  "tunde": {
+   "voice": "en-NG-AbeoNeural",
+   "pitch": "+14Hz",
+   "rate": "+3%"
+  },
+  "kola": {
+   "voice": "en-KE-ChilembaNeural",
+   "pitch": "-14Hz",
+   "rate": "-8%"
+  },
+  "baba": {
+   "voice": "en-TZ-ElimuNeural",
+   "pitch": "-10Hz",
+   "rate": "-12%"
+  }
+ },
+ "scenes": [
+  {
+   "location": "living_room",
+   "tod": "night",
+   "music": "tense",
+   "purpose": "hook: the school fees have vanished",
+   "actors": [
+    {
+     "id": "mama",
+     "x": 1000,
+     "face": 1
+    },
+    {
+     "id": "adaeze",
+     "x": 1380,
+     "face": -1
+    }
+   ],
+   "beats": [
+    {
+     "say": [
+      "mama",
+      "It's gone! Forty thousand naira. Gone!"
+     ],
+     "expr": {
+      "mama": "panic"
+     },
+     "shot": {
+      "on": "mama",
+      "zoom": 2.0,
+      "shake": true
+     },
+     "do": [
+      {
+       "who": "mama",
+       "action": "search",
+       "at": 0,
+       "dur": 2.6
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0
+      ]
+     ],
+     "lead": 0.1
+    },
+    {
+     "say": [
+      "adaeze",
+      "Mummy, what is gone?"
+     ],
+     "expr": {
+      "adaeze": "shock",
+      "mama": "panic"
+     },
+     "shot": {
+      "on": 1190,
+      "zoom": 1.5
+     },
+     "do": [
+      {
+       "who": "adaeze",
+       "action": "shock",
+       "at": 0,
+       "dur": 1.2
+      }
+     ],
+     "sfx": [],
+     "turn": {
+      "mama": 1
+     }
+    },
+    {
+     "say": [
+      "mama",
+      "Your school fees. The brown envelope. It was inside my bag."
+     ],
+     "expr": {
+      "mama": "sad"
+     },
+     "shot": {
+      "on": "mama",
+      "zoom": 1.75,
+      "move": "push"
+     },
+     "do": [],
+     "sfx": []
+    },
+    {
+     "say": [
+      "adaeze",
+      "But the school said tomorrow is the last day."
+     ],
+     "expr": {
+      "adaeze": "sad"
+     },
+     "shot": {
+      "on": "adaeze",
+      "zoom": 1.9
+     },
+     "do": [],
+     "sfx": []
+    },
+    {
+     "say": [
+      "narrator",
+      "If that envelope stayed lost, Adaeze would not write her final exam."
+     ],
+     "expr": {},
+     "shot": {
+      "on": 1190,
+      "zoom": 1.3,
+      "move": "pull"
+     },
+     "do": [
+      {
+       "who": "mama",
+       "action": "slump",
+       "at": 0.2,
+       "dur": 4
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "narrator",
+      "So where did it go? To answer that, we must go back to the morning."
+     ],
+     "expr": {},
+     "shot": {
+      "on": 1190,
+      "zoom": 1.2,
+      "move": "push"
+     },
+     "do": [],
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "location": "market",
+   "tod": "morning",
+   "music": "warm",
+   "purpose": "setup: the money, the trader, the keke rider",
+   "actors": [
+    {
+     "id": "mama",
+     "x": 800,
+     "face": 1
+    },
+    {
+     "id": "bisi",
+     "x": 1330,
+     "face": -1
+    },
+    {
+     "id": "tunde",
+     "x": 1900,
+     "face": -1,
+     "hidden": true
+    }
+   ],
+   "beats": [
+    {
+     "say": [
+      "narrator",
+      "Mama Ngozi sold pepper and tomatoes. For five months she saved, one note at a time."
+     ],
+     "expr": {},
+     "shot": {
+      "on": 960,
+      "zoom": 1.15,
+      "move": "pan",
+      "to": "mama"
+     },
+     "do": [
+      {
+       "who": "mama",
+       "action": "explain",
+       "at": 1,
+       "dur": 3
+      }
+     ],
+     "sfx": [
+      [
+       "crowd",
+       0
+      ],
+      [
+       "crowd",
+       3
+      ]
+     ]
+    },
+    {
+     "say": [
+      "mama",
+      "Thirty eight, thirty nine, forty. My daughter will write that exam."
+     ],
+     "expr": {
+      "mama": "smile"
+     },
+     "shot": {
+      "on": "mama",
+      "zoom": 2.0
+     },
+     "do": [
+      {
+       "who": "mama",
+       "action": "hold",
+       "at": 0
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "bisi",
+      "Ah, Mama Ngozi! That's a very fat envelope."
+     ],
+     "expr": {
+      "bisi": "smile"
+     },
+     "shot": {
+      "on": 1060,
+      "zoom": 1.4
+     },
+     "do": [
+      {
+       "who": "bisi",
+       "action": "point",
+       "at": 0.3,
+       "dur": 2
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "mama",
+      "Lower your voice, Bisi. It is school fees."
+     ],
+     "expr": {
+      "mama": "neutral"
+     },
+     "shot": {
+      "on": 1060,
+      "zoom": 1.55
+     },
+     "do": [
+      {
+       "who": "mama",
+       "action": "drop",
+       "at": 0.4
+      },
+      {
+       "who": "mama",
+       "action": "shake",
+       "at": 0.2,
+       "dur": 1.2
+      }
+     ],
+     "sfx": [
+      [
+       "paper",
+       0.4
+      ]
+     ]
+    },
+    {
+     "say": [
+      "narrator",
+      "By evening, the rain was coming. She waved down a keke."
+     ],
+     "expr": {},
+     "shot": {
+      "on": "mama",
+      "zoom": 1.25
+     },
+     "do": [
+      {
+       "who": "mama",
+       "action": "wave",
+       "at": 1.6,
+       "dur": 1.6
+      },
+      {
+       "who": "tunde",
+       "action": "walk",
+       "at": 0.3,
+       "to": 1100
+      },
+      {
+       "who": "bisi",
+       "action": "walk",
+       "at": 0.2,
+       "to": 1900
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "tunde",
+      "Enter, Mama. I will reach your street before the rain."
+     ],
+     "expr": {
+      "tunde": "smile"
+     },
+     "shot": {
+      "on": 960,
+      "zoom": 1.55
+     },
+     "do": [
+      {
+       "who": "tunde",
+       "action": "explain",
+       "at": 0,
+       "dur": 3
+      }
+     ],
+     "sfx": [
+      [
+       "horn",
+       0
+      ]
+     ],
+     "turn": {
+      "mama": 1,
+      "tunde": -1
+     }
+    }
+   ]
+  },
+  {
+   "location": "compound",
+   "tod": "dusk",
+   "music": "tense",
+   "weather": "rain",
+   "purpose": "the villain offers a trap",
+   "actors": [
+    {
+     "id": "mama",
+     "x": 820,
+     "face": 1
+    },
+    {
+     "id": "kola",
+     "x": 2050,
+     "face": -1,
+     "hidden": true
+    },
+    {
+     "id": "adaeze",
+     "x": 560,
+     "face": 1
+    }
+   ],
+   "beats": [
+    {
+     "say": [
+      "narrator",
+      "Then the one man nobody wants to see at night came to the gate."
+     ],
+     "expr": {},
+     "shot": {
+      "on": 1100,
+      "zoom": 1.2,
+      "move": "push"
+     },
+     "do": [
+      {
+       "who": "kola",
+       "action": "walk",
+       "at": 0.6,
+       "to": 1220
+      }
+     ],
+     "sfx": [
+      [
+       "knock",
+       0.1
+      ]
+     ]
+    },
+    {
+     "say": [
+      "kola",
+      "Good evening. I hear somebody has lost something."
+     ],
+     "expr": {
+      "kola": "smile"
+     },
+     "shot": {
+      "on": "kola",
+      "zoom": 1.9
+     },
+     "do": [
+      {
+       "who": "kola",
+       "action": "explain",
+       "at": 0,
+       "dur": 3
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0
+      ]
+     ]
+    },
+    {
+     "say": [
+      "mama",
+      "Who told you that, Chief Kola?"
+     ],
+     "expr": {
+      "mama": "mad"
+     },
+     "shot": {
+      "on": "mama",
+      "zoom": 1.8
+     },
+     "do": [],
+     "sfx": [],
+     "turn": {
+      "mama": 1
+     }
+    },
+    {
+     "say": [
+      "kola",
+      "In this street, walls have ears. I can lend you forty thousand tonight."
+     ],
+     "expr": {
+      "kola": "smile"
+     },
+     "shot": {
+      "on": 1020,
+      "zoom": 1.35
+     },
+     "do": [
+      {
+       "who": "kola",
+       "action": "give",
+       "at": 1.6,
+       "dur": 2.4
+      }
+     ],
+     "sfx": [
+      [
+       "paper",
+       2.4
+      ]
+     ]
+    },
+    {
+     "say": [
+      "kola",
+      "You will only pay me back eighty. Or I take your stall."
+     ],
+     "expr": {
+      "kola": "mad"
+     },
+     "shot": {
+      "on": "kola",
+      "zoom": 2.1,
+      "move": "push"
+     },
+     "do": [
+      {
+       "who": "kola",
+       "action": "point",
+       "at": 0.5,
+       "dur": 2.5
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "adaeze",
+      "Mummy, please don't. The stall is all we have."
+     ],
+     "expr": {
+      "adaeze": "sad"
+     },
+     "shot": {
+      "on": "adaeze",
+      "zoom": 1.9
+     },
+     "do": [],
+     "sfx": [],
+     "turn": {
+      "adaeze": 1
+     }
+    },
+    {
+     "say": [
+      "mama",
+      "Give me till morning."
+     ],
+     "expr": {
+      "mama": "sad"
+     },
+     "shot": {
+      "on": "mama",
+      "zoom": 2.0
+     },
+     "do": [
+      {
+       "who": "mama",
+       "action": "slump",
+       "at": 0,
+       "dur": 2
+      }
+     ],
+     "sfx": [],
+     "hold": 0.8
+    },
+    {
+     "say": [
+      "kola",
+      "Morning. Not one minute after."
+     ],
+     "expr": {
+      "kola": "neutral"
+     },
+     "shot": {
+      "on": 1020,
+      "zoom": 1.3
+     },
+     "do": [
+      {
+       "who": "kola",
+       "action": "walk",
+       "at": 1.4,
+       "to": 2000
+      }
+     ],
+     "sfx": [],
+     "turn": {
+      "kola": 1
+     },
+     "hold": 1.6
+    }
+   ]
+  },
+  {
+   "location": "street",
+   "tod": "dusk",
+   "music": "tense",
+   "purpose": "gossip turns suspicion on Tunde",
+   "actors": [
+    {
+     "id": "mama",
+     "x": 780,
+     "face": 1
+    },
+    {
+     "id": "bisi",
+     "x": 1120,
+     "face": -1
+    },
+    {
+     "id": "tunde",
+     "x": 2000,
+     "face": -1,
+     "hidden": true
+    },
+    {
+     "id": "emeka",
+     "x": 500,
+     "face": 1
+    }
+   ],
+   "beats": [
+    {
+     "say": [
+      "bisi",
+      "Think well. Who was the last person close to your bag?"
+     ],
+     "expr": {
+      "bisi": "neutral"
+     },
+     "shot": {
+      "on": 950,
+      "zoom": 1.5
+     },
+     "do": [
+      {
+       "who": "bisi",
+       "action": "explain",
+       "at": 0,
+       "dur": 3
+      }
+     ],
+     "sfx": [
+      [
+       "car",
+       0
+      ]
+     ]
+    },
+    {
+     "say": [
+      "mama",
+      "The keke boy. Tunde."
+     ],
+     "expr": {
+      "mama": "shock"
+     },
+     "shot": {
+      "on": "mama",
+      "zoom": 2.0,
+      "move": "push"
+     },
+     "do": [],
+     "sfx": [
+      [
+       "sting",
+       0.2
+      ]
+     ]
+    },
+    {
+     "say": [
+      "bisi",
+      "Those boys! Today they carry you, tomorrow they carry your money."
+     ],
+     "expr": {
+      "bisi": "mad"
+     },
+     "shot": {
+      "on": "bisi",
+      "zoom": 1.8
+     },
+     "do": [
+      {
+       "who": "bisi",
+       "action": "argue",
+       "at": 0,
+       "dur": 3.5
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "narrator",
+      "Nobody had seen anything. But by nightfall, the whole street had decided."
+     ],
+     "expr": {},
+     "shot": {
+      "on": 900,
+      "zoom": 1.15,
+      "move": "pan",
+      "to": "emeka"
+     },
+     "do": [
+      {
+       "who": "emeka",
+       "action": "nod",
+       "at": 2,
+       "dur": 1.4
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "tunde",
+      "Mama, you sent for me?"
+     ],
+     "expr": {
+      "tunde": "smile"
+     },
+     "shot": {
+      "on": 1180,
+      "zoom": 1.4
+     },
+     "do": [
+      {
+       "who": "tunde",
+       "action": "walk",
+       "at": 0,
+       "to": 1420
+      },
+      {
+       "who": "bisi",
+       "action": "walk",
+       "at": 0,
+       "to": 1700,
+       "then": -1
+      }
+     ],
+     "sfx": [],
+     "lead": 1.6
+    },
+    {
+     "say": [
+      "mama",
+      "Where is my money? You thief!"
+     ],
+     "expr": {
+      "mama": "mad"
+     },
+     "shot": {
+      "on": "mama",
+      "zoom": 1.95,
+      "shake": true
+     },
+     "do": [
+      {
+       "who": "mama",
+       "action": "point",
+       "at": 0,
+       "dur": 2.6
+      }
+     ],
+     "sfx": [
+      [
+       "sting",
+       0
+      ]
+     ],
+     "turn": {
+      "mama": 1
+     }
+    },
+    {
+     "say": [
+      "tunde",
+      "Me? I swear on my mother, I did not take anything."
+     ],
+     "expr": {
+      "tunde": "shock"
+     },
+     "shot": {
+      "on": "tunde",
+      "zoom": 1.9
+     },
+     "do": [
+      {
+       "who": "tunde",
+       "action": "shock",
+       "at": 0,
+       "dur": 1.4
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "mama",
+      "Then bring it back before morning, or I call the whole junction."
+     ],
+     "expr": {
+      "mama": "mad"
+     },
+     "shot": {
+      "on": 1100,
+      "zoom": 1.3
+     },
+     "do": [
+      {
+       "who": "mama",
+       "action": "argue",
+       "at": 0,
+       "dur": 3.8
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "tunde",
+      "I understand."
+     ],
+     "expr": {
+      "tunde": "sad"
+     },
+     "shot": {
+      "on": "tunde",
+      "zoom": 2.1
+     },
+     "do": [
+      {
+       "who": "tunde",
+       "action": "slump",
+       "at": 0,
+       "dur": 2
+      }
+     ],
+     "sfx": [],
+     "hold": 1.4
+    }
+   ]
+  },
+  {
+   "location": "bus_stop",
+   "tod": "night",
+   "music": "sad",
+   "weather": "rain",
+   "purpose": "the turn: Tunde finds it and is tempted",
+   "actors": [
+    {
+     "id": "tunde",
+     "x": 700,
+     "face": -1
+    }
+   ],
+   "beats": [
+    {
+     "say": [
+      "narrator",
+      "Tunde did not go home. His own mother was sick, and her medicine was finished."
+     ],
+     "expr": {},
+     "shot": {
+      "on": "tunde",
+      "zoom": 1.2,
+      "move": "push"
+     },
+     "do": [
+      {
+       "who": "tunde",
+       "action": "slump",
+       "at": 0,
+       "dur": 5
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "tunde",
+      "They call me thief. For what?"
+     ],
+     "expr": {
+      "tunde": "sad"
+     },
+     "shot": {
+      "on": "tunde",
+      "zoom": 1.9
+     },
+     "do": [],
+     "sfx": []
+    },
+    {
+     "say": [
+      "narrator",
+      "He bent to wipe the back seat. And something was stuck underneath."
+     ],
+     "expr": {},
+     "shot": {
+      "on": 400,
+      "zoom": 1.5,
+      "follow": false
+     },
+     "do": [
+      {
+       "who": "tunde",
+       "action": "walk",
+       "at": 0,
+       "to": 260,
+       "then": -1
+      },
+      {
+       "who": "tunde",
+       "action": "search",
+       "at": 1.8,
+       "dur": 2.2
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "tunde",
+      "No way. The brown envelope."
+     ],
+     "expr": {
+      "tunde": "shock"
+     },
+     "shot": {
+      "on": "tunde",
+      "zoom": 2.1
+     },
+     "do": [
+      {
+       "who": "tunde",
+       "action": "take",
+       "at": 0
+      },
+      {
+       "who": "tunde",
+       "action": "shock",
+       "at": 0.1,
+       "dur": 1.3
+      }
+     ],
+     "sfx": [
+      [
+       "paper",
+       0
+      ],
+      [
+       "sting",
+       0.3
+      ]
+     ]
+    },
+    {
+     "say": [
+      "tunde",
+      "Forty thousand. This can buy Mama's medicine for three months."
+     ],
+     "expr": {
+      "tunde": "neutral"
+     },
+     "shot": {
+      "on": "tunde",
+      "zoom": 1.8,
+      "move": "push"
+     },
+     "do": [],
+     "sfx": []
+    },
+    {
+     "say": [
+      "narrator",
+      "Nobody saw him find it. Nobody would ever know."
+     ],
+     "expr": {},
+     "shot": {
+      "on": "tunde",
+      "zoom": 1.4,
+      "move": "drift"
+     },
+     "do": [],
+     "sfx": [],
+     "hold": 1.2
+    },
+    {
+     "say": [
+      "tunde",
+      "But I will know."
+     ],
+     "expr": {
+      "tunde": "neutral"
+     },
+     "shot": {
+      "on": "tunde",
+      "zoom": 2.2,
+      "move": "push"
+     },
+     "do": [
+      {
+       "who": "tunde",
+       "action": "nod",
+       "at": 0.2,
+       "dur": 0.9
+      }
+     ],
+     "sfx": [],
+     "hold": 1.6
+    }
+   ]
+  },
+  {
+   "location": "compound",
+   "tod": "morning",
+   "music": "hope",
+   "purpose": "payoff: the truth arrives in front of everyone",
+   "actors": [
+    {
+     "id": "mama",
+     "x": 800,
+     "face": 1
+    },
+    {
+     "id": "kola",
+     "x": 1230,
+     "face": -1
+    },
+    {
+     "id": "baba",
+     "x": 1480,
+     "face": -1
+    },
+    {
+     "id": "bisi",
+     "x": 440,
+     "face": 1
+    },
+    {
+     "id": "tunde",
+     "x": 2100,
+     "face": -1,
+     "hidden": true,
+     "hold": "envelope"
+    }
+   ],
+   "beats": [
+    {
+     "say": [
+      "kola",
+      "It is morning. Sign here, Mama."
+     ],
+     "expr": {
+      "kola": "smile"
+     },
+     "shot": {
+      "on": 1010,
+      "zoom": 1.45
+     },
+     "do": [
+      {
+       "who": "kola",
+       "action": "give",
+       "at": 0.3,
+       "dur": 2.5,
+       "item": "phone"
+      }
+     ],
+     "sfx": [
+      [
+       "paper",
+       0.3
+      ]
+     ]
+    },
+    {
+     "say": [
+      "narrator",
+      "Her hand was already on the paper, when a horn sounded at the gate."
+     ],
+     "expr": {},
+     "shot": {
+      "on": "mama",
+      "zoom": 1.8
+     },
+     "do": [],
+     "sfx": [
+      [
+       "horn",
+       2.6
+      ],
+      [
+       "horn",
+       3.1
+      ]
+     ]
+    },
+    {
+     "say": [
+      "tunde",
+      "Mama, wait! Don't sign anything!"
+     ],
+     "expr": {
+      "tunde": "panic"
+     },
+     "shot": {
+      "on": 1500,
+      "zoom": 1.2,
+      "shake": true
+     },
+     "do": [
+      {
+       "who": "tunde",
+       "action": "run",
+       "at": 0,
+       "to": 1000
+      },
+      {
+       "who": "kola",
+       "action": "walk",
+       "at": 0,
+       "to": 1350,
+       "then": -1
+      },
+      {
+       "who": "mama",
+       "action": "walk",
+       "at": 0.2,
+       "to": 720,
+       "then": 1
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "tunde",
+      "It fell under my seat. Count it. Every note is there."
+     ],
+     "expr": {
+      "tunde": "neutral"
+     },
+     "shot": {
+      "on": 860,
+      "zoom": 1.6
+     },
+     "do": [
+      {
+       "who": "tunde",
+       "action": "give",
+       "at": 0.2,
+       "dur": 2.6
+      },
+      {
+       "who": "mama",
+       "action": "take",
+       "at": 1.8
+      }
+     ],
+     "sfx": [
+      [
+       "paper",
+       1.8
+      ]
+     ],
+     "turn": {
+      "tunde": -1
+     }
+    },
+    {
+     "say": [
+      "mama",
+      "Thirty nine. Forty. It's complete."
+     ],
+     "expr": {
+      "mama": "shock"
+     },
+     "shot": {
+      "on": "mama",
+      "zoom": 2.0,
+      "move": "push"
+     },
+     "do": [],
+     "sfx": [
+      [
+       "chime",
+       1.6
+      ]
+     ]
+    },
+    {
+     "say": [
+      "baba",
+      "I have lived seventy years. A poor boy who returns money in the dark is rich."
+     ],
+     "expr": {
+      "baba": "smile"
+     },
+     "shot": {
+      "on": "baba",
+      "zoom": 1.7
+     },
+     "do": [
+      {
+       "who": "baba",
+       "action": "explain",
+       "at": 0,
+       "dur": 4
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "kola",
+      "This is nonsense. I am going."
+     ],
+     "expr": {
+      "kola": "mad"
+     },
+     "shot": {
+      "on": 1300,
+      "zoom": 1.4
+     },
+     "do": [
+      {
+       "who": "kola",
+       "action": "walk",
+       "at": 1.2,
+       "to": 2200
+      }
+     ],
+     "sfx": [
+      [
+       "thud",
+       0.1
+      ]
+     ],
+     "turn": {
+      "kola": 1
+     }
+    },
+    {
+     "say": [
+      "mama",
+      "Tunde, I called you a thief in front of everybody. Forgive me."
+     ],
+     "expr": {
+      "mama": "sad",
+      "bisi": "sad",
+      "tunde": "neutral"
+     },
+     "shot": {
+      "on": 860,
+      "zoom": 1.55
+     },
+     "do": [
+      {
+       "who": "mama",
+       "action": "slump",
+       "at": 0,
+       "dur": 3
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "tunde",
+      "Just tell them in front of everybody too."
+     ],
+     "expr": {
+      "tunde": "smile"
+     },
+     "shot": {
+      "on": "tunde",
+      "zoom": 2.0
+     },
+     "do": [],
+     "sfx": [],
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "location": "school",
+   "tod": "noon",
+   "music": "hope",
+   "purpose": "resolution and last image",
+   "actors": [
+    {
+     "id": "adaeze",
+     "x": 760,
+     "face": 1
+    },
+    {
+     "id": "mama",
+     "x": 1020,
+     "face": -1
+    },
+    {
+     "id": "tunde",
+     "x": 1330,
+     "face": -1
+    },
+    {
+     "id": "emeka",
+     "x": 500,
+     "face": 1
+    }
+   ],
+   "beats": [
+    {
+     "say": [
+      "narrator",
+      "And she did. At the market, at the junction, even at church."
+     ],
+     "expr": {},
+     "shot": {
+      "on": 900,
+      "zoom": 1.2,
+      "move": "pull"
+     },
+     "do": [
+      {
+       "who": "mama",
+       "action": "explain",
+       "at": 0,
+       "dur": 3.5
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "adaeze",
+      "Uncle Tunde, I will not fail this exam. I promise."
+     ],
+     "expr": {
+      "adaeze": "smile"
+     },
+     "shot": {
+      "on": 900,
+      "zoom": 1.7
+     },
+     "do": [
+      {
+       "who": "adaeze",
+       "action": "jump",
+       "at": 2.2,
+       "dur": 1.1
+      }
+     ],
+     "sfx": [],
+     "turn": {
+      "adaeze": 1
+     }
+    },
+    {
+     "say": [
+      "narrator",
+      "Mama Ngozi never looked for another keke again. And Tunde's mother got her medicine, because the whole street put money together."
+     ],
+     "expr": {},
+     "shot": {
+      "on": 960,
+      "zoom": 1.15,
+      "move": "push"
+     },
+     "do": [
+      {
+       "who": "tunde",
+       "action": "wave",
+       "at": 3,
+       "dur": 2
+      },
+      {
+       "who": "emeka",
+       "action": "dance",
+       "at": 4,
+       "dur": 3
+      }
+     ],
+     "sfx": []
+    },
+    {
+     "say": [
+      "narrator",
+      "The truth may come late. But it knows the road home."
+     ],
+     "expr": {},
+     "shot": {
+      "on": "adaeze",
+      "zoom": 1.5,
+      "move": "pull"
+     },
+     "do": [
+      {
+       "who": "adaeze",
+       "action": "wave",
+       "at": 1,
+       "dur": 2
+      }
+     ],
+     "sfx": [],
+     "hold": 2.5,
+     "title": "THE BROWN ENVELOPE"
+    }
+   ]
+  }
+ ]
+}

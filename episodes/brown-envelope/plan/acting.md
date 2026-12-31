@@ -1,0 +1,51 @@
+# acting
+
+- s00b00: faces {'mama': 'panic'}; actions mama search
+- s00b01: faces {'adaeze': 'shock', 'mama': 'panic'}; actions adaeze shock
+- s00b02: faces {'mama': 'sad'}; actions idle and talk gesture
+- s00b03: faces {'adaeze': 'sad'}; actions idle and talk gesture
+- s00b04: faces {}; actions mama slump
+- s00b05: faces {}; actions idle and talk gesture
+- s01b00: faces {}; actions mama explain
+- s01b01: faces {'mama': 'smile'}; actions mama hold
+- s01b02: faces {'bisi': 'smile'}; actions bisi point
+- s01b03: faces {'mama': 'neutral'}; actions mama drop, mama shake
+- s01b04: faces {}; actions mama wave, tunde walk, bisi walk
+- s01b05: faces {'tunde': 'smile'}; actions tunde explain
+- s02b00: faces {}; actions kola walk
+- s02b01: faces {'kola': 'smile'}; actions kola explain
+- s02b02: faces {'mama': 'mad'}; actions idle and talk gesture
+- s02b03: faces {'kola': 'smile'}; actions kola give
+- s02b04: faces {'kola': 'mad'}; actions kola point
+- s02b05: faces {'adaeze': 'sad'}; actions idle and talk gesture
+- s02b06: faces {'mama': 'sad'}; actions mama slump
+- s02b07: faces {'kola': 'neutral'}; actions kola walk
+- s03b00: faces {'bisi': 'neutral'}; actions bisi explain
+- s03b01: faces {'mama': 'shock'}; actions idle and talk gesture
+- s03b02: faces {'bisi': 'mad'}; actions bisi argue
+- s03b03: faces {}; actions emeka nod
+- s03b04: faces {'tunde': 'smile'}; actions tunde walk, bisi walk
+- s03b05: faces {'mama': 'mad'}; actions mama point
+- s03b06: faces {'tunde': 'shock'}; actions tunde shock
+- s03b07: faces {'mama': 'mad'}; actions mama argue
+- s03b08: faces {'tunde': 'sad'}; actions tunde slump
+- s04b00: faces {}; actions tunde slump
+- s04b01: faces {'tunde': 'sad'}; actions idle and talk gesture
+- s04b02: faces {}; actions tunde walk, tunde search
+- s04b03: faces {'tunde': 'shock'}; actions tunde take, tunde shock
+- s04b04: faces {'tunde': 'neutral'}; actions idle and talk gesture
+- s04b05: faces {}; actions idle and talk gesture
+- s04b06: faces {'tunde': 'neutral'}; actions tunde nod
+- s05b00: faces {'kola': 'smile'}; actions kola give
+- s05b01: faces {}; actions idle and talk gesture
+- s05b02: faces {'tunde': 'panic'}; actions tunde run, kola walk, mama walk
+- s05b03: faces {'tunde': 'neutral'}; actions tunde give, mama take
+- s05b04: faces {'mama': 'shock'}; actions idle and talk gesture
+- s05b05: faces {'baba': 'smile'}; actions baba explain
+- s05b06: faces {'kola': 'mad'}; actions kola walk
+- s05b07: faces {'mama': 'sad', 'bisi': 'sad', 'tunde': 'neutral'}; actions mama slump
+- s05b08: faces {'tunde': 'smile'}; actions idle and talk gesture
+- s06b00: faces {}; actions mama explain
+- s06b01: faces {'adaeze': 'smile'}; actions adaeze jump
+- s06b02: faces {}; actions tunde wave, emeka dance
+- s06b03: faces {}; actions adaeze wave

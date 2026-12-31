@@ -11,3 +11,4 @@ build/
 out/
 *.mp4
 *.wav
+episodes/*/build/

@@ -205,6 +205,8 @@ def place(name):
         g = ground(9, "road")
         g.keke(-200, 1040)
         g.car(1900, 1070, (200, 66, 56))
+        if name == "bus_stop":
+            g.keke(330, 900)
         front.box(-380, 700, 30, 560, (90, 90, 104), 14); front.box(-440, 660, 150, 44, (90, 90, 104), 14)
         front.lights.append((-430, 668, 130, 30))
         return [(far, .35), (mid, .75), (g, 1)], front
