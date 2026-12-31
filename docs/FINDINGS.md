@@ -8,3 +8,6 @@
 - Decision: guard allows the edition-mark string only in our own docs that name it.
 - Expect next: fetch.yml lists matching vault files and produces a gpg-encrypted artifact.
 - Run 52902904640 failed in fetch step. Job logs and artifacts redirect to *.blob.core.windows.net, which the sandbox blocks. Workaround: scripts/ci_log.py writes a redacted log to branch ci-logs.
+- Run 52903118033: vault has 7 files; CCS = f_a4437180861a4401 (/cartoon-cast-studio.zip, 60452342 bytes, sha256 8bc8ee53...). No separate sfx file matched. Refs: zelva f_14bd2b8ce0334a32, animated-shorts f_4eec080e416b41f7.
+- `saltvault get` fails: index msg_id 19922944 (= 19<<20, TDLib-style id) not found by Telethon. vault_fetch.py falls back to matching the SV1 caption (or msg_id>>20) and verifies sha256. Read-only; index not rewritten.
+- The index entry uses `path` (not `folder`) and `parts[].msg_id`.
