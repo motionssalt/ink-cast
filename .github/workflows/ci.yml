@@ -14,3 +14,19 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: python3 -m unittest discover -s tests -q
       - run: python3 scripts/guard.py
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Decrypt both encrypted inputs
+        env:
+          CCS_PASSPHRASE: ${{ secrets.CCS_PASSPHRASE }}
+        run: bash scripts/decrypt_ccs.sh
+      - name: Check runtime and effects library
+        run: |
+          set -euo pipefail
+          engine=/tmp/ccs/cartoon-cast-studio/cartoon-cast-studio
+          test "$(find "$engine/sfx" -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.ogg' -o -iname '*.flac' \) | wc -l)" -ge 131
+          if ! node "$engine/tools/studio.mjs" doctor >/tmp/inkcast-doctor.log 2>&1; then
+            echo 'Engine prerequisites did not pass the runtime check.'
+            exit 1
+          fi
+          echo 'Encrypted engine and effects: PASS'
