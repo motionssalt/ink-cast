@@ -49,3 +49,11 @@ class Engine(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class Sound(unittest.TestCase):
+    def test_all_sounds_and_moods(self):
+        import sound
+        for n in ["step", "thud", "knock", "paper", "sting", "chime", "car", "horn", "crowd"]:
+            self.assertGreater(len(sound.sfx(n)), 0)
+        for m in sound.MOODS:
+            self.assertEqual(len(sound.music(m, 5.0)), 5 * sound.SR)

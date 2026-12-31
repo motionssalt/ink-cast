@@ -26,9 +26,14 @@ def sfx(name):
     if name == "step":
         return noise(.09, .02, 24) * .5
     if name == "thud":
-        return tone(75, .5, .12) * .8 + noise(.2, .03, 60) * .9
+        out = tone(75, .5, .12) * .8
+        hit = noise(.2, .03, 60) * .9
+        out[:len(hit)] += hit
+        return out
     if name == "knock":
-        k = tone(190, .12, .03) + noise(.05, .01, 8) * .4
+        k = tone(190, .12, .03)
+        hit = noise(.05, .01, 8) * .4
+        k[:len(hit)] += hit
         out = np.zeros(int(.75 * SR))
         for at in (0, .22, .44):
             i = int(at * SR); out[i:i + len(k)] += k * .7
@@ -36,7 +41,10 @@ def sfx(name):
     if name == "paper":
         return noise(.35, .12, 3, .05) * .12
     if name == "sting":  # one big hit per scene
-        return sum(tone(f, 1.6, .5) for f in (110, 116.5, 220)) * .22 + noise(.3, .05, 30) * .5
+        out = sum(tone(f, 1.6, .5) for f in (110, 116.5, 220)) * .22
+        hit = noise(.3, .05, 30) * .5
+        out[:len(hit)] += hit
+        return out
     if name == "chime":
         out = np.zeros(int(1.6 * SR))
         for i, f in enumerate((523.25, 659.25, 783.99, 1046.5)):
