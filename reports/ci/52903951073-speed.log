@@ -1,0 +1,29 @@
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+vault file count: 7 keys: ['created_at', 'id', 'mime', 'name', 'note', 'part_count', 'parts', 'path', 'sha256', 'size', 'tags', 'tg_name', 'updated_at']
+match: f_a4437180861a4401 cartoon-cast-studio.zip / 60452342 8bc8ee532340b08c336d4d35303aa32463402db74292f615aa16236ff2600158
+match: f_14bd2b8ce0334a32 zelva-skill.zip / 2941516 b148307d8bcbc226bb722f384c8322c325cc601099f3bcdfee4940d3ba489577
+match: f_4eec080e416b41f7 claude-animated-shorts-main.zip / 18395638 15473d69f78e5d9b668a4d78c96a8449bbdd1e2a51aeaf8ac39ecb48aaa9e571
+channel messages: 8 ['caption', 'file_name', 'is_pinned', 'mime_type', 'msg_id', 'size']
+verified cartoon-cast-studio.zip msg 19
+verified zelva-skill.zip msg 16
+verified claude-animated-shorts-main.zip msg 13
+unpacked zelva-skill.zip -> /tmp/refs/zelva-skill
+unpacked claude-animated-shorts-main.zip -> /tmp/refs/claude-animated-shorts-main
+unpacked cartoon-cast-studio.zip -> /tmp/ccs/cartoon-cast-studio
+doctor exit 0
+OK      Node 22.23.5
+OK      Chrome
+OK      ffmpeg
+OK      Python with numpy, pillow, scipy
+new exit 0
+render 960x540 exit 0 wall 55s duration 4.000000
+render 1920x1080 exit 0 wall 179s duration 4.000000
