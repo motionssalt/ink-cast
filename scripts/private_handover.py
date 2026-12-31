@@ -8,29 +8,49 @@ import base64, io, json, os, subprocess, sys, tarfile, urllib.request
 AUDIO = (".wav", ".mp3", ".ogg", ".flac", ".m4a", ".mp4", ".mov")
 
 
-def pack(limit):
+TEXT = (".mjs", ".js", ".cjs", ".py", ".md", ".json", ".html", ".css", ".glsl", ".txt", ".sh", ".ts")
+
+
+def pack(budget):
+    """All CCS source text and the reference docs, then small CCS binaries (smallest first) up to budget bytes."""
+    text, binary = [], []
+    for root in ("/tmp/ccs", "/tmp/refs"):
+        for base, dirs, names in os.walk(root):
+            dirs[:] = [d for d in dirs if d not in ("sfx", "node_modules", ".git")]
+            for n in sorted(names):
+                p, low = os.path.join(base, n), n.lower()
+                size = os.path.getsize(p)
+                if root == "/tmp/refs":
+                    if low.endswith(".md") and size < 200_000:
+                        text.append(p)
+                elif low.endswith(TEXT) and size < 3_000_000:
+                    text.append(p)
+                elif not low.endswith(AUDIO):
+                    binary.append((size, p))
+    used = 0
+    for size, p in sorted(binary):
+        if used + size > budget:
+            break
+        used += size
+        text.append(p)
+    print("files", len(text), "of which binary bytes", used, "skipped binaries", sum(1 for s, p in binary if p not in set(text)))
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:xz") as tar:
-        for root in ("/tmp/ccs", "/tmp/refs"):
-            for base, dirs, names in os.walk(root):
-                dirs[:] = [d for d in dirs if d not in ("sfx", "node_modules", ".git")]
-                for n in sorted(names):
-                    p = os.path.join(base, n)
-                    if not n.lower().endswith(AUDIO) and os.path.getsize(p) <= limit:
-                        tar.add(p, arcname=os.path.relpath(p, "/tmp"))
+        for p in text:
+            tar.add(p, arcname=os.path.relpath(p, "/tmp"))
     return buf.getvalue()
 
 
 def main():
-    for limit in (3_000_000, 400_000, 120_000):
-        data = pack(limit)
+    for budget in (9_000_000, 5_000_000, 1_500_000, 0):
+        data = pack(budget)
         enc = subprocess.run(["bash", "-c", 'gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 '
                               '--symmetric --cipher-algo AES256 -o /tmp/h.gpg 3<<<"$XFER_PASS"'], input=data)
         enc.check_returncode()
         text = base64.b64encode(open("/tmp/h.gpg", "rb").read()).decode()
         parts = [text[i:i + 47000] for i in range(0, len(text), 47000)]
-        print("size limit", limit, "gives", len(parts), "parts")
-        if len(parts) <= 400:
+        print("budget", budget, "gives", len(parts), "parts")
+        if len(parts) <= 380:
             break
     else:
         sys.exit("too large for the private channel")
