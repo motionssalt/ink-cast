@@ -1,0 +1,25 @@
+name: speedtest
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: saltvault, cancel-in-progress: false}
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SALTVAULT_URL: https://saltvault.motionssalt.workers.dev
+      SALTVAULT_API_KEY: ${{ secrets.SALTVAULT_API_KEY }}
+      TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+      TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q tests/test_guard.py
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          set -o pipefail
+          (bash scripts/fetch_ccs.sh && bash scripts/speedtest.sh) 2>&1 | tee /tmp/speed.log
+      - if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: python3 scripts/ci_log.py /tmp/speed.log speed
