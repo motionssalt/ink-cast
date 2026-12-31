@@ -33,7 +33,7 @@
    "id": "P4",
    "name": "Inkville world",
    "status": "blocked",
-   "notes": "BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
+   "notes": "Own painted layers for the episode's locations in world/props.py. Not done: engine scene helpers, four depth layers. BLOCKED on the CCS package."
   },
   {
    "id": "P5",
@@ -57,7 +57,7 @@
    "id": "P8",
    "name": "Test episode",
    "status": "blocked",
-   "notes": "Done: premise, script, beats, voice. Not done: shots, assets, acting, sound, risk plans, stills, render. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
+   "notes": "Stage 1 plan done 2026-12-31 (32 shots, audit PASS); sets, props and effects drawn and synthesised. Not done: cast, acting code, stills, render. BLOCKED: the CCS package cannot be read from the builder."
   },
   {
    "id": "P9",
@@ -101,7 +101,7 @@
    "id": "P4",
    "title": "Inkville world",
    "status": "blocked",
-   "notes": "BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
+   "notes": "Own painted layers for the episode's locations in world/props.py. Not done: engine scene helpers, four depth layers. BLOCKED on the CCS package."
   },
   {
    "id": "P5",
@@ -125,7 +125,7 @@
    "id": "P8",
    "title": "Test episode",
    "status": "blocked",
-   "notes": "Done: premise, script, beats, voice. Not done: shots, assets, acting, sound, risk plans, stills, render. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
+   "notes": "Stage 1 plan done 2026-12-31 (32 shots, audit PASS); sets, props and effects drawn and synthesised. Not done: cast, acting code, stills, render. BLOCKED: the CCS package cannot be read from the builder."
   },
   {
    "id": "P9",
@@ -156,7 +156,10 @@
   "Test story is a placeholder niche: keke-envelope",
   "Faces: chart used as reference only, all shapes drawn from scratch; chart not committed",
   "Faces: 25 named expressions plus engine and story names; heavier ink on dark skin",
-  "Did not move the CCS package through a public branch again (section 3.2)"
+  "Did not move the CCS package through a public branch again (section 3.2)",
+  "shots.md is generated from plan/shots_src.txt; holds are marked",
+  "Own sets, props and synthetic effects instead of waiting for the package",
+  "Chat reference chart not saved: would have to pass through the public repo"
  ],
  "known_issues": [
   "saltvault get fails on a stale message id; scripts/vault.py falls back to the caption",
@@ -178,7 +181,7 @@
   "render_plan_decided": true,
   "episodes": {
    "keke-envelope": {
-    "plan_complete": false,
+    "plan_complete": true,
     "assets_closed": false,
     "still_check_passed": false,
     "final_review_done": false
@@ -196,5 +199,5 @@
   ]
  },
  "last_updated": "2026-12-31T08:00:00Z",
- "last_session_note": "Faces redrawn; everything else needs the unread package"
+ "last_session_note": "Episode plan and own assets done; repo, plan, assets and reviews saved to SaltVault by save.yml"
 }

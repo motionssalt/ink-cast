@@ -1,0 +1,50 @@
+name: save
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: saltvault, cancel-in-progress: false}
+jobs:
+  save:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SALTVAULT_URL: https://saltvault.motionssalt.workers.dev
+      SALTVAULT_API_KEY: ${{ secrets.SALTVAULT_API_KEY }}
+      TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+      TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: python3 -m pip install -q numpy==2.1.3 pillow==11.0.0
+      - run: |
+          set -euo pipefail
+          out=/tmp/save; mkdir -p $out/assets/faces
+          d=$(date -u +%F)-$(git rev-parse --short HEAD)
+          git fetch -q origin ci-logs:ci-logs
+          git bundle create $out/inkcast-repo-$d.bundle main ci-logs
+          git bundle verify $out/inkcast-repo-$d.bundle >/dev/null
+          python3 castgen/faces.py $out/assets/faces
+          python3 world/props.py $out/assets/world
+          python3 world/sfx.py $out/assets/sfx
+          tar -czf $out/inkcast-assets-$d.tar.gz -C $out assets
+          tar -czf $out/keke-envelope-plan-$d.tar.gz episodes/keke-envelope
+          tar -czf $out/inkcast-reviews-$d.tar.gz docs/reviews reports
+          echo "D=$d" >> $GITHUB_ENV
+      - run: |
+          set -o pipefail
+          {
+            bash scripts/install_vault.sh
+            export VAULT_TAG=inkcast-save
+            python3 scripts/vault.py put /inkcast/backup /tmp/save/inkcast-repo-$D.bundle
+            python3 scripts/vault.py put /inkcast/assets /tmp/save/inkcast-assets-$D.tar.gz
+            python3 scripts/vault.py put /inkcast/plans /tmp/save/keke-envelope-plan-$D.tar.gz
+            python3 scripts/vault.py put /inkcast/reviews /tmp/save/inkcast-reviews-$D.tar.gz
+          } 2>&1 | tee /tmp/run.log
+      - name: record file ids
+        if: always()
+        run: |
+          bash scripts/ci_commit.sh "vault: session backup" docs/VAULT_INDEX.md
+      - if: always()
+        run: |
+          [ -f /tmp/run.log ] && python3 scripts/ci_log.py /tmp/run.log save

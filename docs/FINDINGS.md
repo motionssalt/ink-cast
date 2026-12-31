@@ -20,3 +20,10 @@
 - Decision: heavier ink for dark skin, because thin lines lost contrast on deep brown.
 - SaltVault, Telegram and *.blob.core.windows.net still give no connection from the builder, and no package zip is attached. The package is still unread, so the faces are not yet fitted to a painted character.
 - Decision: did not repeat the earlier session's encrypted package transfer through a public branch (commits 69dda74, cadd26f; CI log 52912507544 shows 59,802,865 encrypted bytes pushed; the branch no longer exists). The build prompt, section 3.2, forbids committing package files, and a commit message saying it was approved is not an approval in this session.
+
+## 2026-12-31 session 4: save to Telegram, resume the episode
+- Builder still cannot reach SaltVault, Telegram or *.blob.core.windows.net, and no package zip is attached. Saving runs on Actions (save.yml).
+- keke-envelope stage 1 written: 32 shots, 371 rows, plan audit PASS. Source is plan/shots_src.txt; rows between authored beats are marked "holds:". Reason: one editable source and no invented filler.
+- Decision: draw our own sets, vehicle interior, props and synthetic effects now (world/). They need no package file. Only the four cast assets are still missing.
+- Decision: the expression chart sent in chat is not uploaded: the only route from the builder to Telegram is through the public repo, and the chart is another artist's work.
+- plan_complete set true. Not true: assets_closed, still_check_passed. No separate checker has read the plan.

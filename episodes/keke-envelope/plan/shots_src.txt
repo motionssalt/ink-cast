@@ -1,0 +1,128 @@
+# Source for shots.md (scripts/build_shots.py). Times are absolute seconds on the voice track.
+# @ id | start | size | camera | reason | location | time | characters | assets
+# beat lines: t | body | face (castgen expression) | hands | sound cue
+@ S01 | 0.0 | insert | static | none | compound | morning | Amara | bg_compound, prop_bag_open
+0.0 | Amara's torso bent over the bag on a stool, bag mouth toward camera | Amara shock | right hand deep in the empty bag, left holds the rim open | sfx_cloth
+1.2 | she turns the bag inside out, shoulders rise | Amara panic | right hand pulls the lining out, nothing falls | sfx_cloth
+2.4 | bag drops an inch as her arms go slack | Amara horrified | both hands show the empty lining | sfx_thump
+@ S02 | 3.2 | two shot | static | none | compound | morning | Amara, Mama | bg_compound, prop_bag_open, prop_basket
+3.2 | Mama stops mid-step carrying a basket, torso still turned away | Mama concerned, Amara worry | Mama both hands on basket; Amara holds bag to chest | sfx_step
+4.6 | Mama sets the basket down with knees bent and turns her head | Mama suspicious | Mama releases the basket handle | sfx_thump
+5.8 | Mama straightens, one foot forward, leans at Amara | Mama mad | Mama points once at the bag | none
+6.9 | Amara shakes her head and holds the bag out | Amara sad | Amara both hands offer the bag | sfx_cloth
+8.6 | Amara's arms drop, bag swings and settles | Amara crying | left hand keeps the strap, right wipes one eye | none
+@ S03 | 10.0 | close up | slow push | the loss lands on Mama before anyone speaks of it | compound | morning | Mama | bg_compound, prop_bag_open
+10.0 | Mama takes the bag and looks in, weight sinks to one hip | Mama shock | Mama holds bag, fingers at the rim | none
+10.7 | she freezes, chin drops | Mama concerned | right hand moves from bag to her chest | sfx_sting
+@ S04 | 12.0 | medium | static | none | market memory | dawn | Mama | bg_market, prop_basket, prop_coins, prop_envelope
+12.0 | warm memory: Mama arranges a basket behind her stall | Mama content | both hands set tomatoes in a row | sfx_market
+14.0 | she takes a coin from a buyer off frame and leans back | Mama smile | right hand receives a coin, left steadies basket | sfx_coin
+15.8 | she glances both ways and bends over the envelope | Mama sly | left hand holds envelope open, right slides the coin in | sfx_coin
+17.6 | she presses the envelope flat against her wrapper | Mama joy | both hands pat the envelope closed | sfx_paper
+@ S05 | 19.7 | close up | static | none | living room | morning | Mama | bg_living, prop_envelope_memory
+19.7 | Mama sits hard on a chair edge | Mama uneasy | hands open in her lap, palms up | sfx_thump
+21.6 | she traces the shape she remembers in the air | Mama worry | right hand draws a rectangle over left palm | none
+23.2 | fist closes and taps her knee | Mama sad | right fist taps the knee twice | sfx_tap
+@ S06 | 25.1 | medium | static | none | living room | morning | Amara, Mama | bg_living
+25.1 | Amara kneels beside the chair and straightens up fast | Amara startled | Amara one hand on the chair arm | none
+26.6 | she points to the door, Mama's head lifts | Amara curious, Mama startled | Amara points out, then touches her own head where a cap sits | sfx_whoosh
+@ S07 | 29.0 | wide | slow pan | the pan counts keke after keke to show how hard the search is | bus stop | noon | Amara | bg_busstop, veh_keke
+29.0 | Amara small in frame walks along a row of parked kekes | Amara concerned | arms swing, bag strap across body | sfx_street
+31.2 | she stops, turns to one keke, then the next | Amara uneasy | right index finger counts in the air | sfx_horn
+33.4 | a third keke pulls in behind her, she spins to it | Amara annoyed | shields eyes with left hand | sfx_engine
+@ S08 | 35.6 | two shot | static | none | bus stop | noon | Amara, Dayo | bg_busstop, veh_keke
+35.6 | Amara steps up to Dayo leaning on his keke | Amara worry, Dayo unimpressed | Amara hands clasped; Dayo arms folded | sfx_step
+37.6 | she shows the size of two baskets | Amara curious, Dayo sleepy | Amara both hands out wide at hip height | none
+39.6 | Dayo pushes off the keke and tilts his head | Dayo smirk | Dayo mimes a cap brim with right hand | sfx_tap
+41.8 | Dayo waves the money away | Dayo smug | Dayo flicks right hand past his shoulder | sfx_whoosh
+@ S09 | 44.5 | close up | static | none | bus stop | noon | Amara | bg_busstop
+44.5 | Amara holds still, only her head tilts forward | Amara flustered | fingers tighten on the bag strap | none
+@ S10 | 46.6 | over shoulder | static | none | bus stop | noon | Dayo, Amara | bg_busstop, veh_keke
+46.6 | Dayo pats the keke roof and leans in | Dayo sly, Amara uneasy | Dayo left hand slaps the roof | sfx_tap
+48.6 | he nudges a front tyre with his foot | Dayo cackle, Amara sad | Dayo points down at the tyre | sfx_thump
+50.4 | he shrugs and turns his back | Dayo smug, Amara crying | Dayo both palms up | none
+@ S11 | 52.6 | wide | static | none | main street | late afternoon | Mama, Amara | bg_street, prop_basket
+52.6 | Mama walks away from camera, shoulders low, long shadow | Mama sad, Amara worry | Mama basket hangs from one hand | sfx_street
+53.8 | Mama stops without turning | Mama sigh | basket swings and settles | sfx_step
+54.8 | Amara runs two steps and plants herself in front | Amara annoyed | Amara arms stiff at sides | sfx_step
+@ S12 | 56.9 | two shot | static | none | main street | late afternoon | Mama, Amara | bg_street, prop_basket
+56.9 | Mama looks past her daughter to the road | Mama unimpressed, Amara concerned | Mama moves the basket to the other hand | none
+58.6 | Mama steps to walk around, Amara steps with her | Mama annoyed, Amara strain | Amara opens one arm to block | sfx_step
+@ S13 | 60.0 | close up | slow push | resolve: the daughter takes over from here | main street | late afternoon | Amara, Mama | bg_street
+60.0 | Amara lifts her chin and rises to her toes | Amara mad | she holds up four fingers | none
+61.8 | she takes her mother's free hand | Amara concerned, Mama startled | Amara both hands around Mama's hand | sfx_cloth
+63.2 | Mama's shoulders soften | Mama sad | Mama squeezes back | none
+@ S14 | 64.4 | wide | static | none | compound gate | dusk | Mama, Amara | bg_gate, veh_keke
+64.4 | sky turns orange, both sit on the step, street empty | Mama sad, Amara sleepy | Amara chin on both fists | sfx_crickets
+66.4 | headlight appears far right, Amara's head lifts | Amara curious | hands leave her chin | sfx_engine
+68.4 | the keke coughs up to the gate and bounces to a stop | Amara startled, Mama shock | Mama grips Amara's shoulder | sfx_engine
+@ S15 | 70.2 | medium | static | none | compound gate | dusk | Baba Sule, Mama, Amara | bg_gate, veh_keke
+70.2 | Baba Sule swings out, red cap first, both feet down | Baba Sule excited | one hand on the roof, the other waves high | sfx_thump
+72.0 | he holds two fingers up and steps forward | Baba Sule joy, Mama shock | Baba shows two, then a basket shape | sfx_step
+73.8 | he bends, hands on knees, out of breath | Baba Sule strain | both hands on knees | none
+@ S16 | 75.4 | two shot | static | none | compound gate | dusk | Dayo, Baba Sule | bg_gate, veh_keke
+75.4 | Dayo strolls into frame from the left and leans on the gate | Dayo smug, Baba Sule unimpressed | Dayo thumb jerks toward Baba | sfx_step
+77.0 | Baba Sule straightens and looks only at Mama, ignoring him | Baba Sule annoyed | Baba brushes the air once | none
+@ S17 | 78.7 | close up | static | none | compound gate | dusk | Baba Sule | bg_gate, prop_thread
+78.7 | Baba Sule holds up a coloured thread to the light | Baba Sule curious | right thumb and finger pinch the thread | sfx_crickets
+80.8 | he shakes his head | Baba Sule concerned | left palm opens, empty | none
+83.0 | he points next door with his chin | Baba Sule worry | thread still pinched, left points | none
+85.2 | he lowers the thread and waits | Baba Sule concerned | both hands open toward her | none
+@ S18 | 88.0 | close up | static | none | compound gate | dusk | Mama | bg_gate, prop_envelope_memory
+88.0 | Mama swallows, head bows then lifts | Mama uneasy | hands draw the envelope shape again | none
+90.0 | her hands stay around the shape and tremble | Mama crying | fingers hold an empty rectangle | sfx_sting
+@ S19 | 92.8 | close up | slow push | his face changes as he counts the passengers | compound gate | dusk | Baba Sule | bg_gate
+92.8 | Baba Sule stops moving entirely | Baba Sule startled | cap held in left hand, lifted off | none
+94.6 | eyes slide to his keke, he counts | Baba Sule uneasy | right fingers count one by one to eight | sfx_tap
+96.4 | head turns to the keke | Baba Sule horrified | cap crushed in fist | sfx_cloth
+@ S20 | 97.6 | medium | static | none | compound gate | dusk | Baba Sule, Amara, Dayo | bg_gate, veh_keke
+97.6 | Baba Sule steps aside and opens the way to the keke | Baba Sule annoyed, Amara curious | Baba sweeps an arm to the open side | sfx_step
+99.6 | he steps back two paces and clasps hands behind | Baba Sule sigh, Dayo suspicious | Baba hands behind back | sfx_step
+101.4 | Amara climbs in, one knee on the floor plate | Amara strain | Amara both hands on the frame | sfx_metal
+@ S21 | 103.2 | interior wide | static | none | keke interior | dusk, low lamp | Amara | int_keke
+103.2 | kneeling, Amara lowers her head to see under the front seat | Amara concerned | right hand sweeps under the seat | sfx_cloth
+104.4 | she draws her hand back grey with dust and coughs | Amara cringe | she claps dust off both hands | sfx_tap
+105.5 | she twists to the side pocket | Amara curious | right hand reaches into the side pocket | sfx_cloth
+106.6 | she pulls out a small white slip and reads it | Amara unimpressed | right hand holds the receipt close | sfx_paper
+@ S22 | 108.2 | interior to exterior | static | none | keke interior | dusk, low lamp | Dayo, Amara | int_keke, prop_receipt
+108.2 | Dayo's head pokes in past the roof edge behind her | Dayo smug, Amara annoyed | Dayo knocks on the frame; Amara drops the receipt | sfx_metal
+@ S23 | 110.4 | interior medium | static | none | keke interior | dusk, low lamp | Amara | int_keke_seat_loose
+110.4 | her knee bumps the back seat and it rocks | Amara startled | left hand flat on the seat | sfx_metal
+111.8 | she presses again, it rocks again, she leans closer | Amara curious | left hand presses the seat edge | sfx_metal
+@ S24 | 113.1 | two shot | static | none | keke interior | dusk, low lamp | Baba Sule, Amara | int_keke_seat_loose
+113.1 | Baba Sule crouches at the opening | Baba Sule sigh, Amara concerned | Baba rubs the back of his neck | none
+114.6 | Amara grips the seat lip and braces a foot | Amara strain | both hands under the seat edge | sfx_metal
+@ S25 | 116.0 | insert | slow push | the camera closes on the gap because the envelope is there | keke interior | dusk, low lamp | Amara | int_keke_seat_up, prop_envelope_wedged
+116.0 | seat lifts, dark gap opens, a muddy corner shows | Amara strain | left holds seat up, right goes into the gap | sfx_metal
+118.0 | fingers touch the corner and stop | Amara uneasy | right fingertips on the corner | none
+119.4 | she tugs, the envelope slides out showing brown | Amara shock | right hand pinches and pulls the envelope | sfx_paper
+120.8 | she spins round on her knees holding it high | Amara excited | both hands lift the envelope over her head | sfx_sting
+@ S26 | 122.8 | medium | static | none | compound gate | night | Mama, Amara | bg_gate_night, veh_keke, prop_envelope
+122.8 | Mama rushes in, wrapper swinging, takes the envelope | Mama shock, Amara joy | Mama both hands take it from Amara | sfx_step
+124.4 | she starts to open it, then snaps it shut and looks around | Mama suspicious | right thumb lifts the flap, then presses it down | sfx_paper
+126.6 | she hugs it to her chest | Mama crying | both arms cross over the envelope | sfx_cloth
+@ S27 | 128.2 | close up | static | none | compound gate | night | Mama | bg_gate_night, prop_envelope_open
+128.2 | alone, she peeks inside and counts the edges | Mama content | thumb riffles the note edges | sfx_paper
+129.6 | eyes close, breath out | Mama sigh | envelope pressed to chest | none
+@ S28 | 130.4 | two shot | static | none | compound gate | night | Mama, Baba Sule | bg_gate_night, veh_keke, prop_envelope_open
+130.4 | Mama draws out two notes and steps to Baba Sule | Mama smile, Baba Sule flustered | Mama offers notes with both hands | sfx_paper
+132.2 | he steps back | Baba Sule bashful | Baba both palms push the offer away | sfx_step
+133.7 | he gently closes her fingers over the notes | Baba Sule content, Mama startled | Baba folds her hand shut | sfx_cloth
+135.8 | he nods toward the girl | Baba Sule smile | Baba open hand toward Amara | none
+137.4 | he turns to Dayo and points at his old tyre | Baba Sule unimpressed, Dayo cringe | Baba points down at the tyre | sfx_tap
+139.4 | he touches his chest, then holds a hand at child height | Baba Sule sad | palm level at waist height | none
+@ S29 | 141.5 | close up | static | none | compound gate | night | Dayo, Baba Sule | bg_gate_night
+141.5 | Dayo's shoulders drop, gaze to the ground | Dayo bashful | Dayo scratches the back of his head | none
+143.0 | he takes a half step and stops | Dayo sad | hands go behind his back | sfx_step
+@ S30 | 144.1 | close up | static | none | compound gate | night | Baba Sule | bg_gate_night
+144.1 | Baba Sule sets the red cap back on | Baba Sule unimpressed | right hand tugs the brim down | sfx_cloth
+145.6 | one corner of his mouth lifts | Baba Sule smirk | hand drops from the brim | none
+@ S31 | 146.7 | medium | static | none | compound gate | night | Amara, Mama | bg_gate_night, prop_envelope
+146.7 | Amara swings her mother's arm and points at the keke | Amara excited, Mama content | Amara one hand holds Mama's, other points | sfx_cloth
+148.6 | she rocks on her heels waiting | Amara curious | both hands on Mama's wrist | none
+@ S32 | 149.8 | wide | slow pull | the family and the keke share the frame to close the day | compound gate | night | Mama, Amara, Baba Sule | bg_gate_night, veh_keke, prop_envelope
+149.8 | Mama laughs and ruffles Amara's head | Mama laugh, Amara joy | Mama right hand on Amara's hair | sfx_crickets
+151.8 | she folds the envelope into her wrapper and knots it | Mama wicked, Amara cackle | both hands tuck and knot the wrapper | sfx_cloth
+153.6 | she pats the knot, Baba Sule waves and drives off right | Mama joy, Baba Sule smile | Mama pats twice; Baba waves | sfx_engine
+155.4 | the tail light shrinks, both wave | Mama content, Amara smile | both raise a hand | sfx_horn
+@ END | 157.0
