@@ -1,0 +1,20 @@
+# One-off: hand the vendor passphrase to the builder, RSA-encrypted, in a private repo variable. Removed after use.
+name: keyxfer
+on:
+  workflow_dispatch:
+    inputs: {pub: {required: true}}
+permissions: {}
+jobs:
+  send:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          PUB: ${{ inputs.pub }}
+          CCS_PASSPHRASE: ${{ secrets.CCS_PASSPHRASE }}
+          GH_TOKEN: ${{ secrets.XFER_PAT }}
+        run: |
+          set -euo pipefail
+          echo "$PUB" | base64 -d > p.der
+          c=$(printf %s "$CCS_PASSPHRASE" | openssl pkeyutl -encrypt -pubin -keyform DER -inkey p.der -pkeyopt rsa_padding_mode:oaep | base64 -w0)
+          gh variable set XFER_KEY --body "$c" --repo "$GITHUB_REPOSITORY" >/dev/null
