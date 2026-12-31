@@ -1,0 +1,119 @@
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplp1gm_o8/x/plan/premise.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplp1gm_o8/x/plan/script.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplp1gm_o8/x/plan/beats.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplp1gm_o8/x/plan/shotlist.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplp1gm_o8/x/plan/acting.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplp1gm_o8/x/plan/sound.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplp1gm_o8/x/plan/risk.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:20: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmplp1gm_o8/x/film.json' mode='w' encoding='UTF-8'>
+  json.dump(skeleton, open(os.path.join(ep, "film.json"), "w"), indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/premise.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/script.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/beats.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/shotlist.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/acting.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/sound.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/risk.md' mode='w' encoding='UTF-8'>
+  open(os.path.join(ep, "plan", name + ".md"), "w").write("# %s\n\nTODO: %s\n" % (name, hint))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/new_episode.py:20: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/film.json' mode='w' encoding='UTF-8'>
+  json.dump(skeleton, open(os.path.join(ep, "film.json"), "w"), indent=1)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/plan_audit.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/premise.md' mode='r' encoding='UTF-8'>
+  if not os.path.exists(path) or len(open(path).read().strip()) < 80 or "TODO" in open(path).read():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/plan_audit.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/script.md' mode='r' encoding='UTF-8'>
+  if not os.path.exists(path) or len(open(path).read().strip()) < 80 or "TODO" in open(path).read():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/plan_audit.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/beats.md' mode='r' encoding='UTF-8'>
+  if not os.path.exists(path) or len(open(path).read().strip()) < 80 or "TODO" in open(path).read():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/plan_audit.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/shotlist.md' mode='r' encoding='UTF-8'>
+  if not os.path.exists(path) or len(open(path).read().strip()) < 80 or "TODO" in open(path).read():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/plan_audit.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/acting.md' mode='r' encoding='UTF-8'>
+  if not os.path.exists(path) or len(open(path).read().strip()) < 80 or "TODO" in open(path).read():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/plan_audit.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/sound.md' mode='r' encoding='UTF-8'>
+  if not os.path.exists(path) or len(open(path).read().strip()) < 80 or "TODO" in open(path).read():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/plan_audit.py:14: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl5lleu8r/y/plan/risk.md' mode='r' encoding='UTF-8'>
+  if not os.path.exists(path) or len(open(path).read().strip()) < 80 or "TODO" in open(path).read():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/test_guard.py:11: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp5c_3h6bs/a.py' mode='w' encoding='UTF-8'>
+  open(os.path.join(d, n), "w").write(c)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/../scripts/guard.py:35: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmp5c_3h6bs/a.py'>
+  data = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/test_guard.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpq4z2tijz/engine.js' mode='w' encoding='UTF-8'>
+  open(os.path.join(pkg, "engine.js"), "w").write("z" * 500)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/test_guard.py:11: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpf7hc0zuj/mine.js' mode='w' encoding='UTF-8'>
+  open(os.path.join(d, n), "w").write(c)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/../scripts/guard.py:16: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpq4z2tijz/engine.js'>
+  return hashlib.sha256(open(p, "rb").read()).hexdigest()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/../scripts/guard.py:35: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpf7hc0zuj/mine.js'>
+  data = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/test_guard.py:11: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmphdsmhdje/x.js' mode='w' encoding='UTF-8'>
+  open(os.path.join(d, n), "w").write(c)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/../scripts/guard.py:35: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmphdsmhdje/x.js'>
+  data = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/test_guard.py:11: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpnqk8we2c/sfx/a.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(d, n), "w").write(c)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/../scripts/guard.py:35: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpnqk8we2c/sfx/a.txt'>
+  data = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/test_guard.py:11: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpl8bqukcn/ccs2/steve.json' mode='w' encoding='UTF-8'>
+  open(os.path.join(d, n), "w").write(c)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/../scripts/guard.py:35: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpl8bqukcn/ccs2/steve.json'>
+  data = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/test_guard.py:11: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp8i_9ke6d/x.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(d, n), "w").write(c)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/runner/work/blockcast/blockcast/tests/../scripts/../tests/../scripts/guard.py:35: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmp8i_9ke6d/x.txt'>
+  data = open(p, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+----------------------------------------------------------------------
+Ran 13 tests in 3.712s
+
+OK
+guard: OK
+plan audit: PASS (estimated 238s)
+voiced 49 lines, film length 223.3s
+plan audit: PASS (estimated 238s)
