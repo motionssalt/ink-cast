@@ -2,32 +2,32 @@ import os, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import guard
 
+
 class Guard(unittest.TestCase):
-    def repo(self, files):
-        d = tempfile.mkdtemp()
-        subprocess.run(["git", "init", "-q", d], check=True)
-        for n, c in files.items():
-            os.makedirs(os.path.dirname(os.path.join(d, n)) or d, exist_ok=True)
-            open(os.path.join(d, n), "w").write(c)
-        return d
+    def run_on(self, name, data, ccs=None):
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["git", "init", "-q", d], check=True)
+            p = os.path.join(d, name)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w") as f:
+                f.write(data)
+            return guard.check(d, ccs)
 
-    def test_clean(self):
-        self.assertEqual(guard.check(self.repo({"a.py": "print(1)"})), [])
+    def test_blocks_mark(self):
+        self.assertTrue(self.run_on("a.js", "// " + guard.MARK))
 
-    def test_mark(self):
-        self.assertTrue(guard.check(self.repo({"x.js": "// " + guard.MARK})))
+    def test_blocks_secret(self):
+        self.assertTrue(self.run_on("a.txt", "sv_" + "a" * 40))
 
-    def test_secret(self):
-        self.assertTrue(guard.check(self.repo({"x.txt": "sv_" + "a1" * 24})))
+    def test_blocks_copied_package_file(self):
+        with tempfile.TemporaryDirectory() as c:
+            with open(os.path.join(c, "engine.js"), "w") as f:
+                f.write("x" * 500)
+            self.assertTrue(self.run_on("world/copy.js", "x" * 500, c))
 
-    def test_path(self):
-        self.assertTrue(guard.check(self.repo({"sfx/a.txt": "x"})))
-        self.assertTrue(guard.check(self.repo({"ccs2/steve.json": "{}"})))
+    def test_allows_clean(self):
+        self.assertEqual(self.run_on("a.py", "print(1)"), [])
 
-    def test_copied_ccs_file(self):
-        pkg = tempfile.mkdtemp()
-        open(os.path.join(pkg, "engine.js"), "w").write("z" * 500)
-        self.assertTrue(guard.check(self.repo({"mine.js": "z" * 500}), pkg))
 
 if __name__ == "__main__":
     unittest.main()

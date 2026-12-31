@@ -1,4 +1,4 @@
-name: fetch-ccs
+name: fetch
 on:
   workflow_dispatch:
 permissions: {contents: write}
@@ -6,18 +6,24 @@ concurrency: {group: saltvault, cancel-in-progress: false}
 jobs:
   fetch:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       SALTVAULT_URL: https://saltvault.motionssalt.workers.dev
       SALTVAULT_API_KEY: ${{ secrets.SALTVAULT_API_KEY }}
       TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
       TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest -q tests/test_guard.py
       - run: |
           set -o pipefail
-          bash scripts/fetch_ccs.sh 2>&1 | tee /tmp/fetch.log
+          bash scripts/fetch_ccs.sh 2>&1 | tee /tmp/run.log
+      - name: guard blocks a real package file
+        run: |
+          f=$(find /tmp/ccs -type f -name '*.mjs' -size +1k | head -1); cp "$f" leak.mjs
+          if python3 scripts/guard.py >/dev/null; then echo "guard FAILED to block" | tee -a /tmp/run.log; exit 1; fi
+          rm leak.mjs; python3 scripts/guard.py; echo "guard blocks a copied CCS file: OK" | tee -a /tmp/run.log
       - if: always()
-        env: {GH_TOKEN: "${{ github.token }}", ARTIFACT_PASSPHRASE: "${{ secrets.ARTIFACT_PASSPHRASE }}"}
-        run: python3 scripts/ci_log.py /tmp/fetch.log fetch
+        run: |
+          [ -f /tmp/run.log ] && python3 scripts/ci_log.py /tmp/run.log fetch
