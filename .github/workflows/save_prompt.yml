@@ -1,0 +1,26 @@
+name: save_prompt
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: saltvault, cancel-in-progress: false}
+jobs:
+  save_prompt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SALTVAULT_URL: https://saltvault.motionssalt.workers.dev
+      SALTVAULT_API_KEY: ${{ secrets.SALTVAULT_API_KEY }}
+      TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+      TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail
+          bash scripts/install_vault.sh 2>&1 | tee /tmp/run.log
+          python3 scripts/restore_prompt.py
+          VAULT_TAG=prompt python3 scripts/vault.py put /inkcast/prompts /tmp/INKCAST_BUILD_PROMPT.md 2>&1 | tee -a /tmp/run.log
+          bash scripts/ci_commit.sh "vault: prompt copy" docs/VAULT_INDEX.md
+      - if: always()
+        run: |
+          [ -f /tmp/run.log ] && python3 scripts/ci_log.py /tmp/run.log save_prompt

@@ -1,0 +1,5 @@
+# Credits
+- Face art, music synthesis, story: original to this project.
+- Voices: Microsoft Edge online TTS through the `edge-tts` package (free; no paid API).
+- CCS sound effects are not used yet. Its riser/tension files (CC BY 4.0) need a credit line if used.
+- No MIT code has been copied so far.
