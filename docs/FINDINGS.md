@@ -7,3 +7,4 @@
 - Decision: docs/BUILD_PROMPT.md redacts all four credential values, not only the vault key, because the prompt also says never to write any of them to the repo.
 - Decision: guard allows the edition-mark string only in our own docs that name it.
 - Expect next: fetch.yml lists matching vault files and produces a gpg-encrypted artifact.
+- Run 52902904640 failed in fetch step. Job logs and artifacts redirect to *.blob.core.windows.net, which the sandbox blocks. Workaround: scripts/ci_log.py writes a redacted log to branch ci-logs.

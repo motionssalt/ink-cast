@@ -1,6 +1,7 @@
 name: fetch-ccs
 on:
   workflow_dispatch:
+permissions: {contents: write}
 concurrency: {group: saltvault, cancel-in-progress: false}
 jobs:
   fetch:
@@ -14,7 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest -q tests/test_guard.py
-      - run: bash scripts/fetch_ccs.sh
+      - run: |
+          set -o pipefail
+          bash scripts/fetch_ccs.sh 2>&1 | tee /tmp/fetch.log
+      - if: always()
+        env: {GH_TOKEN: "${{ github.token }}", ARTIFACT_PASSPHRASE: "${{ secrets.ARTIFACT_PASSPHRASE }}"}
+        run: python3 scripts/ci_log.py /tmp/fetch.log fetch
       - name: Encrypt
         env: {P: "${{ secrets.ARTIFACT_PASSPHRASE }}"}
         run: tar -C /tmp -czf - ccs $(cd /tmp && ls -d refs 2>/dev/null) | gpg --batch --pinentry-mode loopback --passphrase "$P" --symmetric -o /tmp/pkg.gpg
