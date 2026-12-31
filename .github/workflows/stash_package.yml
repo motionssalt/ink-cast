@@ -1,0 +1,27 @@
+name: stash_package
+on:
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency: {group: saltvault, cancel-in-progress: false}
+jobs:
+  stash:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SALTVAULT_URL: https://saltvault.motionssalt.workers.dev
+      SALTVAULT_API_KEY: ${{ secrets.SALTVAULT_API_KEY }}
+      TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+      TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/fetch_ccs.sh
+      - name: encrypt (passphrase is the SaltVault API key)
+        run: |
+          gpg --batch --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 \
+            -o /tmp/ccs-package.zip.gpg /tmp/dl/cartoon-cast-studio.zip 3<<<"$SALTVAULT_API_KEY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ccs-package-encrypted
+          path: /tmp/ccs-package.zip.gpg
+          retention-days: 1
+          if-no-files-found: error
