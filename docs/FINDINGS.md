@@ -46,3 +46,9 @@
 - GitHub REST and HTTPS Git Basic authentication both work; logs are reachable through the job-log redirect. Vault status and private encrypted vendor decryption succeeded locally. Prior environment access blockers do not apply here.
 - Preview run 52949430494 rendered but the publisher correctly rejected a raw renderer log; publish explicit status instead without weakening the guard. The existing brown-envelope release is not the keke-envelope plan and does not satisfy its gates.
 - CI run 52949377534 reproduced locally: the tint heuristic classified central warm-white facial regions as ears. Restrict candidate ears to the sides and close tapered eye corners. The local suite and guard pass.
+
+## 2026-12-31T12:05:39+00:00: vendor audio recovery and rig inset
+- Live vault listing did not have a standalone effects archive. SHA-256-verified original source ZIP has 211 audio files under its nested effects directory. Previous CI looked only one level deep, then excluded the nested directory from engine tar; this explains the missing effects. Both encrypted archives now reconstruct the source byte-for-byte locally.
+- Both reference ZIPs also matched their indexed SHA-256 after falling back from stale message pointers. No private reference frames were published.
+- The hand is runtime ink rather than a painter image. An inset uses the recipe skin inside the existing hand silhouette; no changes to limbs, joints, lighting or collision geometry. A synthetic anchor test, preparation against the real private source, Node syntax, 28 unit tests, and the guard passed locally.
+- GitHub Actions CI run 52960947727 passed following the earlier tint and preview-log fix. The previous brown-envelope release asset digest matches its existing vault master; it is not the planned keke-envelope episode.

@@ -9,78 +9,78 @@
       "id": "P0",
       "name": "Setup and sources",
       "status": "in_progress",
-      "notes": "Live SaltVault status, key retrieval and private vendor decryption verified. Separate SFX archive, reference review and architecture remain unverified.",
-      "next_action": "Inventory live vault and verify both encrypted vendor inputs."
+      "notes": "Live vault verified; original CCS and both MIT archives retrieved with indexed SHA-256. Full effects were nested in the original ZIP. Both encrypted vendor inputs reconstruct the original tree byte-for-byte locally.",
+      "next_action": "Verify both vendor files on Actions and finish source/reference review."
     },
     {
       "id": "P1",
       "name": "Feasibility on Actions",
       "status": "done",
       "notes": "speedtest run 52909931673: doctor and gate pass, 540p30 and 1080p30 timed, slices join 60+60=120 frames, --jobs tested; report in repo and vault.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "next_action": "Reuse measured Actions baseline; do not repeat finished benchmark."
     },
     {
       "id": "P2",
       "name": "Painter, faces, rig",
       "status": "in_progress",
-      "notes": "Earlier Actions rendered but publisher rejected the unfiltered renderer log. Preview job now publishes only original output and status; no preview pass is claimed yet.",
-      "next_action": "Run fixed preview, confirm renderer gate and measured video duration, then inspect frames."
+      "notes": "PNG overlay, tinted head and recipe-based hand inset pass local checks; pre-inset preview Actions run 52960957474 was dispatched.",
+      "next_action": "Verify the current hand inset and first walking clip on Actions."
     },
     {
       "id": "P3",
       "name": "Faces, proportions, tint, cast",
-      "status": "blocked",
-      "notes": "Faces redrawn 2026-12-31 to Victor's expression chart: 36 expressions, unit tests, sheets in docs/reviews (stand-in head). Done: tint.py (synthetic unit test only). Not done: proportions, 8 characters, crowd, fit to painter. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "Eight recipe files exist. Expression and tint tests pass; engine-fit review, proportions comparison and crowd generator remain.",
+      "next_action": "Finish P2 before locking proportions or approving cast."
     },
     {
       "id": "P4",
       "name": "Inkville world",
-      "status": "blocked",
-      "notes": "Own painted layers for the episode's locations in world/props.py. Not done: engine scene helpers, four depth layers. BLOCKED on the CCS package.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "Original episode sets and props exist; reusable worlds and lighting review remain.",
+      "next_action": "Wait for cast style lock then complete and review world helper library."
     },
     {
       "id": "P5",
       "name": "Acting library",
-      "status": "blocked",
-      "notes": "BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "Skeleton motion exists, but the complete action library is not implemented.",
+      "next_action": "Build and verify the action library after style lock."
     },
     {
       "id": "P6",
       "name": "Voice, timing, sound",
-      "status": "blocked",
-      "notes": "Done: voices, word timings, music, ducked mix (run 52911689214: 155 s, 151 wpm, -14.5 LUFS, -1.7 dBTP). Not done: mouth sync check, SFX. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "Voice timings and mix previously verified; effects library recovered; interaction and lip-sync checks remain.",
+      "next_action": "Finish original effects and density checks after acting tools."
     },
     {
       "id": "P7",
       "name": "Episode workflow",
-      "status": "blocked",
-      "notes": "Done: new_episode, plan_audit, asset_gap, qa, CHECKER.md with unit tests. Not done: make_stills, render.yml, dry run. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "Plan and asset checks exist; still and render pipeline not yet integrated.",
+      "next_action": "Implement gated CI and dry-run it."
     },
     {
       "id": "P8",
       "name": "Test episode",
-      "status": "blocked",
-      "notes": "Stage 1 plan done 2026-12-31 (32 shots, audit PASS); sets, props and effects drawn and synthesised. Not done: cast, acting code, stills, render. BLOCKED: the CCS package cannot be read from the builder.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "32-shot Stage 1 plan exists; episode asset closure, still check and final review not yet passed.",
+      "next_action": "Close the remaining cast and motion assets and run the episode gates in order."
     },
     {
       "id": "P9",
       "name": "Publish",
-      "status": "blocked",
-      "notes": "Needs a rendered video (P8).",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "A prior brown-envelope release exists, but no keke-envelope release.",
+      "next_action": "Publish only after P8 has passed."
     },
     {
       "id": "P10",
       "name": "Handover docs",
-      "status": "blocked",
-      "notes": "ARCHITECTURE, NEW_EPISODE and ASSETS are partial until the render path exists.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "Handover is partial and does not claim end-to-end operation.",
+      "next_action": "Update workflow docs after final publishing."
     }
   ],
   "queue": [
@@ -88,86 +88,86 @@
       "id": "P0",
       "title": "Setup and sources",
       "status": "in_progress",
-      "notes": "Live SaltVault status, key retrieval and private vendor decryption verified. Separate SFX archive, reference review and architecture remain unverified.",
-      "next_action": "Inventory live vault and verify both encrypted vendor inputs."
+      "notes": "Live vault verified; original CCS and both MIT archives retrieved with indexed SHA-256. Full effects were nested in the original ZIP. Both encrypted vendor inputs reconstruct the original tree byte-for-byte locally.",
+      "next_action": "Verify both vendor files on Actions and finish source/reference review."
     },
     {
       "id": "P1",
       "title": "Feasibility on Actions",
       "status": "done",
       "notes": "speedtest run 52909931673: doctor and gate pass, 540p30 and 1080p30 timed, slices join 60+60=120 frames, --jobs tested; report in repo and vault.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "next_action": "Reuse measured Actions baseline; do not repeat finished benchmark."
     },
     {
       "id": "P2",
       "title": "Painter, faces, rig",
       "status": "in_progress",
-      "notes": "Earlier Actions rendered but publisher rejected the unfiltered renderer log. Preview job now publishes only original output and status; no preview pass is claimed yet.",
-      "next_action": "Run fixed preview, confirm renderer gate and measured video duration, then inspect frames."
+      "notes": "PNG overlay, tinted head and recipe-based hand inset pass local checks; pre-inset preview Actions run 52960957474 was dispatched.",
+      "next_action": "Verify the current hand inset and first walking clip on Actions."
     },
     {
       "id": "P3",
       "title": "Faces, proportions, tint, cast",
-      "status": "blocked",
-      "notes": "Faces redrawn 2026-12-31 to Victor's expression chart: 36 expressions, unit tests, sheets in docs/reviews (stand-in head). Done: tint.py (synthetic unit test only). Not done: proportions, 8 characters, crowd, fit to painter. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "Eight recipe files exist. Expression and tint tests pass; engine-fit review, proportions comparison and crowd generator remain.",
+      "next_action": "Finish P2 before locking proportions or approving cast."
     },
     {
       "id": "P4",
       "title": "Inkville world",
-      "status": "blocked",
-      "notes": "Own painted layers for the episode's locations in world/props.py. Not done: engine scene helpers, four depth layers. BLOCKED on the CCS package.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "Original episode sets and props exist; reusable worlds and lighting review remain.",
+      "next_action": "Wait for cast style lock then complete and review world helper library."
     },
     {
       "id": "P5",
       "title": "Acting library",
-      "status": "blocked",
-      "notes": "BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "Skeleton motion exists, but the complete action library is not implemented.",
+      "next_action": "Build and verify the action library after style lock."
     },
     {
       "id": "P6",
       "title": "Voice, timing, sound",
-      "status": "blocked",
-      "notes": "Done: voices, word timings, music, ducked mix (run 52911689214: 155 s, 151 wpm, -14.5 LUFS, -1.7 dBTP). Not done: mouth sync check, SFX. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "Voice timings and mix previously verified; effects library recovered; interaction and lip-sync checks remain.",
+      "next_action": "Finish original effects and density checks after acting tools."
     },
     {
       "id": "P7",
       "title": "Episode workflow",
-      "status": "blocked",
-      "notes": "Done: new_episode, plan_audit, asset_gap, qa, CHECKER.md with unit tests. Not done: make_stills, render.yml, dry run. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "Plan and asset checks exist; still and render pipeline not yet integrated.",
+      "next_action": "Implement gated CI and dry-run it."
     },
     {
       "id": "P8",
       "title": "Test episode",
-      "status": "blocked",
-      "notes": "Stage 1 plan done 2026-12-31 (32 shots, audit PASS); sets, props and effects drawn and synthesised. Not done: cast, acting code, stills, render. BLOCKED: the CCS package cannot be read from the builder.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "32-shot Stage 1 plan exists; episode asset closure, still check and final review not yet passed.",
+      "next_action": "Close the remaining cast and motion assets and run the episode gates in order."
     },
     {
       "id": "P9",
       "title": "Publish",
-      "status": "blocked",
-      "notes": "Needs a rendered video (P8).",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "A prior brown-envelope release exists, but no keke-envelope release.",
+      "next_action": "Publish only after P8 has passed."
     },
     {
       "id": "P10",
       "title": "Handover docs",
-      "status": "blocked",
-      "notes": "ARCHITECTURE, NEW_EPISODE and ASSETS are partial until the render path exists.",
-      "next_action": "Preserve previous verified work; resume in queue order."
+      "status": "pending",
+      "notes": "Handover is partial and does not claim end-to-end operation.",
+      "next_action": "Update workflow docs after final publishing."
     }
   ],
   "completed": [
     "P1"
   ],
   "next_steps": [
-    "Victor: attach cartoon-cast-studio.zip to the chat, or allow *.blob.core.windows.net in the builder's network settings",
-    "Then: fit the new faces to the painter's head (P2/P3), extend the painter FACES list by overlay, resume the queue"
+    "Verify both encrypted vendor inputs and the hand palette on GitHub Actions.",
+    "Verify the first 10-second render, then resume style lock and the remaining episode gates in order."
   ],
   "decisions": [
     "blood-cast in the prompt is a typo for blockcast; block-reel is blockreel",
@@ -185,17 +185,18 @@
     "Publish generated preview frames and explicit status only, never raw engine diagnostics. Limit ear tint to side blobs so white facial features are not selected as ears."
   ],
   "known_issues": [
-    "saltvault get fails on a stale message id; scripts/vault.py falls back to the caption",
-    "Faces and tint are unproven on real painter output",
-    "Script runs about 2.6 minutes, short of the 3-minute aim"
+    "The SaltVault index has stale message pointers for the original source archives; the existing read-only caption fallback returns SHA-256-verified bytes.",
+    "Hand palette and recipe fit need inspection against the rendered engine preview.",
+    "The keke-envelope script records about 155 seconds, short of the 3-minute aim."
   ],
   "deployment": {
     "urls": [],
     "release_tag": "",
     "secrets_expected": [
+      "CCS_PASSPHRASE",
       "SALTVAULT_API_KEY",
-      "TELEGRAM_API_ID",
-      "TELEGRAM_API_HASH"
+      "TELEGRAM_API_HASH",
+      "TELEGRAM_API_ID"
     ]
   },
   "gates": {
@@ -222,6 +223,6 @@
       "/inkcast/reviews"
     ]
   },
-  "last_updated": "2026-12-31T12:01:53+00:00",
-  "last_session_note": "Verified live vault access and private vendor decryption. Fixed local eye-tint regression and the public preview log policy; preview evidence is pending."
+  "last_updated": "2026-12-31T12:05:39+00:00",
+  "last_session_note": "Restored private engine and references access. Found effects nested in original vault ZIP, split them into their encrypted vendor archive, and verified a byte-exact reassembly. Added head/hand color coordination; Actions evidence pending."
 }

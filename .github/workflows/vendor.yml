@@ -20,15 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p vendor
-          ls -1 /tmp/ccs
-          sfx=$(find /tmp/ccs -mindepth 1 -maxdepth 1 -iname '*sfx*')
-          tar -C /tmp/ccs --exclude='*sfx*' -czf /tmp/ccs.tar.gz .
-          bash scripts/vendor_crypt.sh enc /tmp/ccs.tar.gz vendor/ccs.tar.gz.gpg
-          if [ -n "$sfx" ]; then
-            tar -C /tmp/ccs -czf /tmp/ccs-sfx.tar.gz $(basename -a $sfx)
-            bash scripts/vendor_crypt.sh enc /tmp/ccs-sfx.tar.gz vendor/ccs-sfx.tar.gz.gpg
-          fi
-          ls -l vendor
+          bash scripts/build_vendor.sh /tmp/ccs vendor
       - name: passphrase to the vault
         run: |
           (umask 077; printf '%s' "$CCS_PASSPHRASE" > /tmp/ccs-passphrase.txt)
