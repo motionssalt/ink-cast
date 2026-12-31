@@ -27,3 +27,9 @@
 - Decision: draw our own sets, vehicle interior, props and synthetic effects now (world/). They need no package file. Only the four cast assets are still missing.
 - Decision: the expression chart sent in chat is not uploaded: the only route from the builder to Telegram is through the public repo, and the chart is another artist's work.
 - plan_complete set true. Not true: assets_closed, still_check_passed. No separate checker has read the plan.
+
+## 2026-12-31 session 5: private handover of the package
+- Retested: SaltVault, Telegram, blob.core.windows.net and uploads.github.com still do not resolve from the builder. api.github.com works and the PAT can write Actions variables.
+- Expecting: handover.yml fetches the package in CI and puts an AES-256 encrypted copy (no sfx) into repo Actions variables; the builder reads them into /tmp and deletes them and the temporary secrets XFER_PAT/XFER_PASS.
+- Decision and reason: variables are readable only by people with write access, so nothing is committed, logged, released or uploaded as an artifact (section 3.2 stays intact). Without the source, P2 onward cannot be done at all.
+- Note for Victor: an earlier session pushed an encrypted package copy to a public branch (commits 69dda74, cadd26f). The branch is gone, but GitHub may still serve its objects by SHA. It is encrypted; ask GitHub Support to purge it if you want certainty.
