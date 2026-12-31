@@ -1,0 +1,140 @@
+vault file count: 7 keys: ['created_at', 'id', 'mime', 'name', 'note', 'part_count', 'parts', 'path', 'sha256', 'size', 'tags', 'tg_name', 'updated_at']
+match: f_a4437180861a4401 cartoon-cast-studio.zip / 60452342 8bc8ee532340b08c336d4d35303aa32463402db74292f615aa16236ff2600158
+match: f_14bd2b8ce0334a32 zelva-skill.zip / 2941516 b148307d8bcbc226bb722f384c8322c325cc601099f3bcdfee4940d3ba489577
+match: f_4eec080e416b41f7 claude-animated-shorts-main.zip / 18395638 15473d69f78e5d9b668a4d78c96a8449bbdd1e2a51aeaf8ac39ecb48aaa9e571
+Traceback (most recent call last):
+  File "/home/runner/work/blockcast/blockcast/scripts/vault_fetch.py", line 83, in <module>
+    main()
+  File "/home/runner/work/blockcast/blockcast/scripts/vault_fetch.py", line 68, in main
+    direct_get(pending, out)
+  File "/home/runner/work/blockcast/blockcast/scripts/vault_fetch.py", line 50, in direct_get
+    client._with_leased_backend(work)
+  File "/home/runner/.local/lib/python3.12/site-packages/saltvault/transfers.py", line 196, in _with_leased_backend
+    return asyncio.run(runner())
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.12/site-packages/saltvault/transfers.py", line 176, in runner
+    return await fn(backend, guard)
+                 ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/blockcast/blockcast/scripts/vault_fetch.py", line 24, in work
+    print("channel messages:", len(msgs), sorted(msgs[0]) if msgs else [])
+                               ^^^^^^^^^
+TypeError: object of type 'coroutine' has no len()
+sys:1: RuntimeWarning: coroutine 'TelethonBackend.list_channel_messages' was never awaited
+{"id": "f_a4437180861a4401", "name": "cartoon-cast-studio.zip", "path": "/", "part_count": 1, "parts": [{"idx": 0, "msg_id": 19922944, "off": 0, "sha256": "8bc8ee532340b08c336d4d35303aa32463402db74292f615aa16236ff2600158", "size": 60452342}], "size": 60452342}
+{"id": "f_14bd2b8ce0334a32", "name": "zelva-skill.zip", "path": "/", "part_count": 1, "parts": [{"idx": 0, "msg_id": 16777216, "off": 0, "sha256": "b148307d8bcbc226bb722f384c8322c325cc601099f3bcdfee4940d3ba489577", "size": 2941516}], "size": 2941516}
+{"id": "f_4eec080e416b41f7", "name": "claude-animated-shorts-main.zip", "path": "/", "part_count": 1, "parts": [{"idx": 0, "msg_id": 13631488, "off": 0, "sha256": "15473d69f78e5d9b668a4d78c96a8449bbdd1e2a51aeaf8ac39ecb48aaa9e571", "size": 18395638}], "size": 18395638}
+api SaltVaultError.__init__ (self, code: 'str', message: 'str', status: 'int' = 0, extra: 'Optional[dict[str, Any]]' = None)
+api SaltVaultAPI.__init__ (self, base_url: 'str', api_key: 'str', timeout: 'float' = 30.0)
+api SaltVaultAPI._request (self, method: 'str', path: 'str', payload: 'Optional[dict[str, Any]]' = None, params: 'Optional[dict[str, Any]]' = None) -> 'tuple[int, dict[str, Any]]'
+api SaltVaultAPI._unwrap (self, status: 'int', body: 'dict[str, Any]', allow_statuses: 'tuple[int, ...]' = ()) -> 'dict[str, Any]'
+api SaltVaultAPI.whoami (self) -> 'dict[str, Any]'
+api SaltVaultAPI.slot_status (self) -> 'list[dict[str, Any]]'
+api SaltVaultAPI.lease_slot (self, ttl_sec: 'int' = 300, preferred_slot_id: 'Optional[str]' = None, holder_label: 'Optional[str]' = None, skip_session: 'bool' = False) -> 'tuple[int, dict[str, Any]]'
+api SaltVaultAPI.heartbeat (self, lease_token: 'str', ttl_sec: 'int' = 300) -> 'dict[str, Any]'
+api SaltVaultAPI.report_flood_wait (self, lease_token: 'str', seconds: 'int', reason: 'str' = '') -> 'None'
+api SaltVaultAPI.release_slot (self, lease_token: 'str', cooldown_sec: 'Optional[int]' = None) -> 'None'
+api SaltVaultAPI.list_spaces (self) -> 'dict[str, Any]'
+api SaltVaultAPI.ensure_space (self, name: 'Optional[str]', lease_token: 'str') -> 'dict[str, Any]'
+api SaltVaultAPI.register_space (self, space_id: 'str', lease_token: 'str', tg_channel_id: 'str | int', tg_access_hash: 'Optional[str | int]' = None, tg_title: 'Optional[str]' = None, tg_kind: 'str' = 'channel') -> 'dict[str, Any]'
+api SaltVaultAPI.fail_space (self, space_id: 'str', lease_token: 'str', error: 'str', refund_cap: 'bool' = True) -> 'None'
+api SaltVaultAPI.attach_space (self, name: 'str', tg_channel_id: 'str | int', tg_access_hash: 'Optional[str | int]' = None, tg_title: 'Optional[str]' = None, tg_kind: 'str' = 'channel') -> 'dict[str, Any]'
+cli build_parser () -> 'argparse.ArgumentParser'
+cli main (argv: 'list[str] | None' = None) -> 'int'
+config SaltVaultConfig.__init__ (self, base_url: 'str' = 'https://saltvault.motionssalt.workers.dev', api_key: 'str' = '', default_space: 'str' = '', telegram_api_id: 'int' = 0, telegram_api_hash: 'str' = '', parallel_chunks: 'int' = 4, lease_ttl_sec: 'int' = 300, heartbeat_interval_sec: 'int' = 120, max_wait_for_slot_sec: 'int' = 300, index_cache_ttl_sec: 'int' = 60, state_dir: 'Path' = PosixPath('/home/runner/.cache/saltvault')) -> None
+config SaltVaultConfig.__repr__ (self)
+config SaltVaultConfig.__eq__ (self, other)
+mock_telegram MockTelegramBackend.__init__ (self, storage_dir: 'Path', *, is_premium: 'bool' = False, max_upload_bytes: 'int' = 2097152000, fail_after_uploads: 'Optional[int]' = None, fail_download_at_byte: 'Optional[int]' = None, corrupt_download: 'bool' = False)
+mock_telegram MockTelegramBackend.connect (self) -> 'None'
+mock_telegram MockTelegramBackend.disconnect (self) -> 'None'
+mock_telegram MockTelegramBackend.create_private_channel (self, title: 'str', about: 'str' = '') -> 'dict[str, Any]'
+mock_telegram MockTelegramBackend.upload_slice_to_message (self, *, tg_channel_id: 'str', tg_access_hash: 'Optional[str]', file_path: 'Path', byte_offset: 'int', byte_size: 'int', tg_file_name: 'str', caption: 'str', mime_type: 'str', should_abort: 'Callable[[], bool]', resume_state: 'Optional[dict[str, Any]]' = None, on_checkpoint: 'Optional[Callable[[dict[str, Any]], None]]' = None) -> 'int'
+mock_telegram MockTelegramBackend.download_message_to_file (self, *, tg_channel_id: 'str', tg_access_hash: 'Optional[str]', tg_message_id: 'int', out_path: 'Path', expected_size: 'int', resume_offset: 'int', should_abort: 'Callable[[], bool]') -> 'None'
+mock_telegram MockTelegramBackend.upload_index_document (self, *, tg_channel_id: 'str', tg_access_hash: 'Optional[str]', content_bytes: 'bytes', file_name: 'str', caption: 'str') -> 'int'
+mock_telegram MockTelegramBackend.pin_message (self, tg_channel_id: 'str', tg_access_hash: 'Optional[str]', msg_id: 'int') -> 'None'
+mock_telegram MockTelegramBackend.get_pinned_index_message (self, tg_channel_id: 'str', tg_access_hash: 'Optional[str]') -> 'Optional[tuple[int, bytes]]'
+mock_telegram MockTelegramBackend.edit_message_caption (self, tg_channel_id: 'str', tg_access_hash: 'Optional[str]', msg_id: 'int', caption: 'str') -> 'None'
+mock_telegram MockTelegramBackend.list_channel_messages (self, tg_channel_id: 'str', tg_access_hash: 'Optional[str]') -> 'list[dict[str, Any]]'
+mock_telegram MockTelegramBackend.delete_messages (self, tg_channel_id: 'str', tg_access_hash: 'Optional[str]', message_ids: 'list[int]') -> 'None'
+telegram_backend FloodWaitSignal.__init__ (self, seconds: 'int')
+telegram_backend TelethonBackend.__init__ (self, session_string: <session> api_id: 'int', api_hash: 'str', parallel_chunks: 'int' = 4)
+telegram_backend TelethonBackend.connect (self) -> 'None'
+telegram_backend TelethonBackend._query_live_max_bytes (self, is_premium: 'bool') -> 'int'
+telegram_backend TelethonBackend.disconnect (self) -> 'None'
+telegram_backend TelethonBackend.create_private_channel (self, title: 'str', about: 'str' = 'SaltVault private storage') -> 'dict[str, Any]'
+telegram_backend TelethonBackend._resolve_channel (self, tg_channel_id: 'str | int', tg_access_hash: 'Optional[str | int]' = None) -> 'Any'
+telegram_backend TelethonBackend.upload_slice_to_message (self, *, tg_channel_id: 'str', tg_access_hash: 'Optional[str]', file_path: 'Path', byte_offset: 'int', byte_size: 'int', tg_file_name: 'str', caption: 'str', mime_type: 'str', should_abort: 'Callable[[], bool]', resume_state: 'Optional[dict[str, Any]]' = None, on_checkpoint: 'Optional[Callable[[dict[str, Any]], None]]' = None) -> 'int'
+telegram_backend TelethonBackend.download_message_to_file (self, *, tg_channel_id: 'str', tg_access_hash: 'Optional[str]', tg_message_id: 'int', out_path: 'Path', expected_size: 'int', resume_offset: 'int', should_abort: 'Callable[[], bool]') -> 'None'
+telegram_backend TelethonBackend.delete_messages (self, tg_channel_id: 'str', tg_access_hash: 'Optional[str]', message_ids: 'list[int]') -> 'None'
+telegram_backend TelethonBackend.upload_index_document (self, *, tg_channel_id: 'str', tg_access_hash: 'Optional[str]', content_bytes: 'bytes', file_name: 'str', caption: 'str') -> 'int'
+telegram_backend TelethonBackend.pin_message (self, tg_channel_id: 'str', tg_access_hash: 'Optional[str]', msg_id: 'int') -> 'None'
+telegram_backend TelethonBackend.get_pinned_index_message (self, tg_channel_id: 'str', tg_access_hash: 'Optional[str]') -> 'Optional[tuple[int, bytes]]'
+telegram_backend TelethonBackend.edit_message_caption (self, tg_channel_id: 'str', tg_access_hash: 'Optional[str]', msg_id: 'int', caption: 'str') -> 'None'
+telegram_backend TelethonBackend.list_channel_messages (self, tg_channel_id: 'str', tg_access_hash: 'Optional[str]') -> 'list[dict[str, Any]]'
+tg_index _utf16_len (s: 'str') -> 'int'
+tg_index normalize_folder_path (raw: 'Optional[str]') -> 'str'
+tg_index expand_parent_folders (path: 'str') -> 'list[str]'
+tg_index normalize_tags (tags: 'Optional[list[str]]') -> 'list[str]'
+tg_index generate_file_id () -> 'str'
+tg_index make_tg_code_name (file_id: 'str', original_name: 'str', part_index: 'int' = 0, part_count: 'int' = 1) -> 'str'
+tg_index _truncate_name_preserve_ext (name: 'str', max_units: 'int') -> 'str'
+tg_index encode_file_caption (*, file_id: 'str', name: 'str', path: 'str', size: 'int', sha256: 'str', tags: 'Optional[list[str]]' = None, updated_at: 'Optional[int]' = None, mime: 'Optional[str]' = None, note: 'Optional[str]' = None, part: 'Optional[tuple[int, int, int, int, str]]' = None) -> 'str'
+tg_index decode_file_caption (caption: 'Optional[str]') -> 'Optional[dict[str, Any]]'
+tg_index encode_index_caption (rev: 'int', channel_id: 'str', tool: 'str', updated_at: 'int') -> 'str'
+tg_index decode_index_caption (caption: 'Optional[str]') -> 'Optional[dict[str, Any]]'
+tg_index empty_index (channel_id: 'str', tool: 'str') -> 'dict[str, Any]'
+tg_index validate_index (data: 'Any', channel_id: 'str' = '') -> 'dict[str, Any]'
+tg_index parse_index_bytes (raw: 'bytes', channel_id: 'str' = '') -> 'dict[str, Any]'
+tg_index serialize_index_bytes (index: 'dict[str, Any]') -> 'bytes'
+tg_index _ensure_folders (index: 'dict[str, Any]', path: 'str') -> 'None'
+tg_index apply_add_file (index: 'dict[str, Any]', entry: 'dict[str, Any]') -> 'dict[str, Any]'
+tg_index apply_move_or_rename (index: 'dict[str, Any]', file_id: 'str', *, new_name: 'Optional[str]' = None, new_path: 'Optional[str]' = None, new_tags: 'Optional[list[str]]' = None, new_note: 'Optional[str]' = None, now: 'Optional[int]' = None) -> 'dict[str, Any]'
+tg_index apply_delete_file (index: 'dict[str, Any]', file_id: 'str', now: 'Optional[int]' = None) -> 'dict[str, Any]'
+tg_index apply_mkdir (index: 'dict[str, Any]', folder_path: 'str') -> 'dict[str, Any]'
+tg_index merge_indexes (remote: 'dict[str, Any]', local: 'dict[str, Any]', now: 'Optional[int]' = None) -> 'dict[str, Any]'
+tg_index list_entries (index: 'dict[str, Any]', *, folder: 'Optional[str]' = None, recursive: 'bool' = False) -> 'dict[str, Any]'
+tg_index search_entries (index: 'dict[str, Any]', *, query: 'str' = '', folder: 'Optional[str]' = None, tag: 'Optional[str]' = None, limit: 'int' = 100) -> 'list[dict[str, Any]]'
+tg_index rebuild_index_from_messages (messages: 'list[dict[str, Any]]', *, channel_id: 'str', tool: 'str', min_rev: 'int' = 0, now: 'Optional[int]' = None) -> 'tuple[dict[str, Any], dict[str, Any]]'
+tg_index IndexSnapshot.__init__ (self, index: 'dict[str, Any]', msg_id: 'Optional[int]', from_cache: 'bool' = False) -> None
+tg_index IndexSnapshot.__repr__ (self)
+tg_index IndexSnapshot.__eq__ (self, other)
+tg_index LocalIndexCache.__init__ (self, cache_dir: 'Path', ttl_sec: 'int' = 60)
+tg_index LocalIndexCache._path (self, channel_id: 'str') -> 'Path'
+tg_index LocalIndexCache.load (self, channel_id: 'str', *, allow_stale: 'bool' = False) -> 'Optional[IndexSnapshot]'
+tg_index LocalIndexCache.save (self, channel_id: 'str', index: 'dict[str, Any]', msg_id: 'Optional[int]') -> 'None'
+tg_index LocalIndexCache.clear (self, channel_id: 'str') -> 'None'
+tg_index load_channel_index (backend: 'Any', *, channel_id: 'str', access_hash: 'Optional[str]', tool: 'str', cache: 'Optional[LocalIndexCache]' = None, use_cache: 'bool' = True) -> 'IndexSnapshot'
+tg_index commit_channel_index (backend: 'Any', *, channel_id: 'str', access_hash: 'Optional[str]', tool: 'str', mutate_fn: 'Callable[[dict[str, Any]], dict[str, Any]]', cache: 'Optional[LocalIndexCache]' = None, max_retries: 'int' = 3, extra_old_msg_ids: 'Optional[list[int]]' = None) -> 'IndexSnapshot'
+transfers sha256_file_slice (path: 'Path', offset: 'int' = 0, length: 'Optional[int]' = None) -> 'str'
+transfers LeaseGuard.__init__ (self, api: 'SaltVaultAPI', lease_token: 'str', ttl_sec: 'int', interval_sec: 'int' = 120)
+transfers LeaseGuard.start (self) -> 'None'
+transfers LeaseGuard._run (self) -> 'None'
+transfers LeaseGuard.stop (self) -> 'None'
+transfers LeaseGuard.should_abort (self) -> 'bool'
+transfers SaltVaultClient.__init__ (self, config: 'SaltVaultConfig', *, api: 'Optional[SaltVaultAPI]' = None, backend_factory: 'Optional[Callable[[dict[str, Any]], Any]]' = None)
+transfers SaltVaultClient._make_backend (self, lease_resp: 'dict[str, Any]') -> 'Any'
+transfers SaltVaultClient._acquire_lease (self, preferred_slot_id: 'Optional[str]' = None, holder_label: 'Optional[str]' = None) -> 'dict[str, Any]'
+transfers SaltVaultClient._with_leased_backend (self, fn: 'Callable[[Any, LeaseGuard], Any]', *, preferred_slot_id: 'Optional[str]' = None) -> 'Any'
+transfers SaltVaultClient._resolve_space_name (self, space: 'Optional[str]') -> 'Optional[str]'
+transfers SaltVaultClient._ensure_space_async (self, backend: 'Any', guard: 'LeaseGuard', name: 'Optional[str]') -> 'dict[str, Any]'
+transfers SaltVaultClient._get_ready_space (self, space: 'Optional[str]') -> 'Optional[dict[str, Any]]'
+transfers SaltVaultClient._checkpoint_path (self, key: 'str') -> 'Path'
+transfers SaltVaultClient._load_checkpoint (self, path: 'Path') -> 'Optional[dict[str, Any]]'
+transfers SaltVaultClient._save_checkpoint (self, path: 'Path', data: 'dict[str, Any]') -> 'None'
+transfers SaltVaultClient.ensure_space (self, name: 'Optional[str]' = None) -> 'dict[str, Any]'
+transfers SaltVaultClient.put (self, local_path: 'str | Path', *, space: 'Optional[str]' = None, folder: 'str' = '/', remote_name: 'Optional[str]' = None, tags: 'Optional[list[str]]' = None, note: 'Optional[str]' = None) -> 'dict[str, Any]'
+transfers SaltVaultClient.ls (self, *, space: 'Optional[str]' = None, folder: 'Optional[str]' = None, recursive: 'bool' = False, refresh: 'bool' = False) -> 'dict[str, Any]'
+transfers SaltVaultClient.search (self, query: 'str' = '', *, space: 'Optional[str]' = None, folder: 'Optional[str]' = None, tag: 'Optional[str]' = None, limit: 'int' = 100, refresh: 'bool' = False) -> 'dict[str, Any]'
+transfers SaltVaultClient.get (self, file_id: 'str', out_path: 'str | Path', *, space: 'Optional[str]' = None) -> 'dict[str, Any]'
+transfers SaltVaultClient.mv (self, file_id: 'str', *, space: 'Optional[str]' = None, new_name: 'Optional[str]' = None, new_folder: 'Optional[str]' = None, new_tags: 'Optional[list[str]]' = None, new_note: 'Optional[str]' = None) -> 'dict[str, Any]'
+transfers SaltVaultClient.mkdir (self, folder_path: 'str', *, space: 'Optional[str]' = None) -> 'dict[str, Any]'
+transfers SaltVaultClient.rm (self, file_id: 'str', *, space: 'Optional[str]' = None) -> 'dict[str, Any]'
+transfers SaltVaultClient.rebuild_index (self, *, space: 'Optional[str]' = None) -> 'dict[str, Any]'
