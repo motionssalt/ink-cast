@@ -17,7 +17,7 @@ jobs:
       - run: python3 -m unittest -q tests/test_guard.py
       - run: |
           set -o pipefail
-          bash scripts/fetch_ccs.sh 2>&1 | tee /tmp/fetch.log
+          (bash scripts/fetch_ccs.sh || { python3 scripts/vault_diag.py; exit 1; }) 2>&1 | tee /tmp/fetch.log
       - if: always()
         env: {GH_TOKEN: "${{ github.token }}", ARTIFACT_PASSPHRASE: "${{ secrets.ARTIFACT_PASSPHRASE }}"}
         run: python3 scripts/ci_log.py /tmp/fetch.log fetch
