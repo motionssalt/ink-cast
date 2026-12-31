@@ -1,0 +1,13 @@
+ccs/
+refs/
+sfx/
+*.zip
+*.tar.gz
+*.gpg
+.env
+__pycache__/
+node_modules/
+build/
+out/
+*.mp4
+*.wav

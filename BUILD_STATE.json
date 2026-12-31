@@ -1,0 +1,181 @@
+{
+ "project": "blockcast",
+ "repo": "motionssalt/blockcast",
+ "goal": "AI-directed 2D blocky-character long-form story videos rendered on GitHub Actions, using CCS as an overlay base; engine plus one test episode",
+ "status": "in_progress",
+ "current_phase": "P0",
+ "phases": [
+  {
+   "id": "P0",
+   "name": "Setup and sources",
+   "status": "in_progress",
+   "notes": ""
+  },
+  {
+   "id": "P1",
+   "name": "Feasibility on Actions",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P2",
+   "name": "Character format and plug-in",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P3",
+   "name": "Block character generator and cast",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P4",
+   "name": "Blockton world",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P5",
+   "name": "Acting library",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P6",
+   "name": "Voice, timing, sound",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P7",
+   "name": "Episode workflow",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P8",
+   "name": "Test episode",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P9",
+   "name": "Publish",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P10",
+   "name": "Handover docs",
+   "status": "pending",
+   "notes": ""
+  }
+ ],
+ "queue": [
+  {
+   "id": "P0",
+   "title": "Setup and sources",
+   "status": "in_progress",
+   "notes": ""
+  },
+  {
+   "id": "P1",
+   "title": "Feasibility on Actions",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P2",
+   "title": "Character format and plug-in",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P3",
+   "title": "Block character generator and cast",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P4",
+   "title": "Blockton world",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P5",
+   "title": "Acting library",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P6",
+   "title": "Voice, timing, sound",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P7",
+   "title": "Episode workflow",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P8",
+   "title": "Test episode",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P9",
+   "title": "Publish",
+   "status": "pending",
+   "notes": ""
+  },
+  {
+   "id": "P10",
+   "title": "Handover docs",
+   "status": "pending",
+   "notes": ""
+  }
+ ],
+ "completed": [],
+ "next_steps": [
+  "run fetch.yml"
+ ],
+ "decisions": [
+  "Redact all credential values in the prompt copy (none may be in the repo)"
+ ],
+ "known_issues": [
+  "Sandbox cannot reach SaltVault; vault work runs on Actions"
+ ],
+ "deployment": {
+  "urls": [],
+  "release_tag": "",
+  "secrets_expected": [
+   "SALTVAULT_API_KEY",
+   "TELEGRAM_API_ID",
+   "TELEGRAM_API_HASH",
+   "ARTIFACT_PASSPHRASE"
+  ]
+ },
+ "gates": {
+  "ccs_runs_on_actions": false,
+  "plan_audit_passed": false,
+  "style_lock_passed": false,
+  "render_plan_decided": false
+ },
+ "vault": {
+  "folders": [
+   "/blockcast/prompts",
+   "/blockcast/assets",
+   "/blockcast/renders",
+   "/blockcast/audio",
+   "/blockcast/plans",
+   "/blockcast/reviews"
+  ]
+ },
+ "last_updated": "2026-12-31T00:00:00Z",
+ "last_session_note": "P0 scaffold and fetch workflow"
+}

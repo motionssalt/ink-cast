@@ -1,0 +1,22 @@
+name: fetch-ccs
+on:
+  workflow_dispatch:
+concurrency: {group: saltvault, cancel-in-progress: false}
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SALTVAULT_URL: https://saltvault.motionssalt.workers.dev
+      SALTVAULT_API_KEY: ${{ secrets.SALTVAULT_API_KEY }}
+      TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+      TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -q tests/test_guard.py
+      - run: bash scripts/fetch_ccs.sh
+      - name: Encrypt
+        env: {P: "${{ secrets.ARTIFACT_PASSPHRASE }}"}
+        run: tar -C /tmp -czf - ccs $(cd /tmp && ls -d refs 2>/dev/null) | gpg --batch --pinentry-mode loopback --passphrase "$P" --symmetric -o /tmp/pkg.gpg
+      - uses: actions/upload-artifact@v4
+        with: {name: pkg-encrypted, path: /tmp/pkg.gpg, retention-days: 1}
