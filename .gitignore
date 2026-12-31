@@ -1,10 +1,12 @@
 ccs/
 refs/
 sfx/
-vendor/
+vendor/*
 *.zip
 *.tar.gz
 *.gpg
+!vendor/ccs.tar.gz.gpg
+!vendor/ccs-sfx.tar.gz.gpg
 .env
 __pycache__/
 node_modules/

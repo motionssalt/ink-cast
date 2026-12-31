@@ -9,6 +9,14 @@ SECRETS = [r"github_pat_[A-Za-z0-9_]{30,}", r"ghp_[A-Za-z0-9]{30,}", r"\bsv_[0-9
 BAD_PATH = re.compile(r"(^|/)(sfx|ccs|refs)/|\.(zip|tar\.gz|gpg)$|(^|/)(steve|alex|creeper|villager|mojang|minecraft)[^/]*\.(png|jpg|ogg|json)$", re.I)
 
 
+VENDOR_OK = {"vendor/ccs.tar.gz.gpg", "vendor/ccs-sfx.tar.gz.gpg"}  # brief 3.2: encrypted only
+
+
+def symmetric_gpg(data):
+    """OpenPGP packet tag 3 (symmetric-key encrypted session key), old or new format."""
+    return len(data) > 16 and (data[0] == 0xC3 or data[0] & 0xFC == 0x8C)
+
+
 def files(root):
     r = subprocess.run(["git", "-C", root, "ls-files", "-co", "--exclude-standard", "-z"], capture_output=True, check=True)
     return [p for p in r.stdout.decode().split("\0") if p]
@@ -30,6 +38,11 @@ def check(root=".", ccs_dir=None):
     for f in files(root):
         p = os.path.join(root, f)
         if not os.path.isfile(p):
+            continue
+        if f in VENDOR_OK:
+            with open(p, "rb") as fh:
+                if not symmetric_gpg(fh.read(64)):
+                    problems.append(f"{f}: not GnuPG symmetric encryption")
             continue
         if BAD_PATH.search(f):
             problems.append(f"{f}: forbidden path")

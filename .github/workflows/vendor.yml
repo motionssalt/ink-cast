@@ -1,0 +1,44 @@
+name: vendor
+on:
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: saltvault, cancel-in-progress: false}
+jobs:
+  vendor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SALTVAULT_URL: https://saltvault.motionssalt.workers.dev
+      SALTVAULT_API_KEY: ${{ secrets.SALTVAULT_API_KEY }}
+      TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+      TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+      CCS_PASSPHRASE: ${{ secrets.CCS_PASSPHRASE }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/fetch_ccs.sh
+      - name: encrypt
+        run: |
+          set -euo pipefail
+          mkdir -p vendor
+          ls -1 /tmp/ccs
+          sfx=$(find /tmp/ccs -mindepth 1 -maxdepth 1 -iname '*sfx*')
+          tar -C /tmp/ccs --exclude='*sfx*' -czf /tmp/ccs.tar.gz .
+          bash scripts/vendor_crypt.sh enc /tmp/ccs.tar.gz vendor/ccs.tar.gz.gpg
+          if [ -n "$sfx" ]; then
+            tar -C /tmp/ccs -czf /tmp/ccs-sfx.tar.gz $(basename -a $sfx)
+            bash scripts/vendor_crypt.sh enc /tmp/ccs-sfx.tar.gz vendor/ccs-sfx.tar.gz.gpg
+          fi
+          ls -l vendor
+      - name: passphrase to the vault
+        run: |
+          (umask 077; printf '%s' "$CCS_PASSPHRASE" > /tmp/ccs-passphrase.txt)
+          VAULT_TAG=key python3 scripts/vault.py put /inkcast/keys /tmp/ccs-passphrase.txt
+          rm /tmp/ccs-passphrase.txt
+      - name: commit
+        run: |
+          set -euo pipefail
+          python3 scripts/guard.py
+          git config user.name inkcast-ci; git config user.email ci@inkcast.invalid
+          git add vendor/*.gpg docs/VAULT_INDEX.md
+          git commit -qm "vault: encrypted vendor files (brief 3.2)"
+          git pull -q --rebase && git push -q
