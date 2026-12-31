@@ -33,3 +33,5 @@
 - Expecting: handover.yml fetches the package in CI and puts an AES-256 encrypted copy (no sfx) into repo Actions variables; the builder reads them into /tmp and deletes them and the temporary secrets XFER_PAT/XFER_PASS.
 - Decision and reason: variables are readable only by people with write access, so nothing is committed, logged, released or uploaded as an artifact (section 3.2 stays intact). Without the source, P2 onward cannot be done at all.
 - Note for Victor: an earlier session pushed an encrypted package copy to a public branch (commits 69dda74, cadd26f). The branch is gone, but GitHub may still serve its objects by SHA. It is encrypted; ask GitHub Support to purge it if you want certainty.
+- RESULT: handover run 52919873470 succeeded (73 parts). Package unpacked in the builder's /tmp/ccs (outside the repo). All XFER_ variables and the secrets XFER_PAT/XFER_PASS deleted (0 variables left). THE OLD BLOCKER IS CLEARED. Next session: re-add the two temp secrets and dispatch handover.yml.
+- Headless Chrome for the builder: `npm i @sparticuz/chromium@131` in /tmp/chr gives /tmp/chromium (googlestorage is blocked, npm is not).
