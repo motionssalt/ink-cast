@@ -41,3 +41,8 @@
 - CCS_PASSPHRASE (new, random) set as an Actions secret; vendor.yml stores a copy in vault /inkcast/keys. guard.py now allows exactly those two paths and checks the GnuPG header.
 - Vendor run 52946152753 passed (vendor/ccs.tar.gz.gpg, 24.8 MB; no separate sfx zip). Package decrypts in the builder.
 - Builder renders: @sparticuz chromium starts with --no-sandbox but one software-GL core does not finish a still in 250 s. Painter takes about 80 s per character on that core. So renders run in preview.yml and come back on branch `previews`.
+
+## 2026-12-31T12:01:53+00:00: resume, restore access and greens
+- GitHub REST and HTTPS Git Basic authentication both work; logs are reachable through the job-log redirect. Vault status and private encrypted vendor decryption succeeded locally. Prior environment access blockers do not apply here.
+- Preview run 52949430494 rendered but the publisher correctly rejected a raw renderer log; publish explicit status instead without weakening the guard. The existing brown-envelope release is not the keke-envelope plan and does not satisfy its gates.
+- CI run 52949377534 reproduced locally: the tint heuristic classified central warm-white facial regions as ears. Restrict candidate ears to the sides and close tapered eye corners. The local suite and guard pass.

@@ -1,203 +1,227 @@
 {
- "project": "inkcast",
- "repo": "motionssalt/ink-cast",
- "goal": "AI-directed 2D ink-cartoon long-form story videos rendered on GitHub Actions, using CCS as an overlay base; engine plus one test episode",
- "status": "blocked",
- "current_phase": "P2",
- "phases": [
-  {
-   "id": "P0",
-   "name": "Setup and sources",
-   "status": "blocked",
-   "notes": "Done and verified: rename to ink-cast, both archives uploaded and re-downloaded (SHA-256), blockreel deleted, guard (unit tests plus a real package file in CI), secrets set, fetch works in CI. Not done: reading the package and MIT refs, engine architecture notes. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
+  "project": "inkcast",
+  "repo": "motionssalt/ink-cast",
+  "goal": "AI-directed 2D ink-cartoon long-form story videos rendered on GitHub Actions, using CCS as an overlay base; engine plus one test episode",
+  "status": "in_progress",
+  "current_phase": "P0",
+  "phases": [
+    {
+      "id": "P0",
+      "name": "Setup and sources",
+      "status": "in_progress",
+      "notes": "Live SaltVault status, key retrieval and private vendor decryption verified. Separate SFX archive, reference review and architecture remain unverified.",
+      "next_action": "Inventory live vault and verify both encrypted vendor inputs."
+    },
+    {
+      "id": "P1",
+      "name": "Feasibility on Actions",
+      "status": "done",
+      "notes": "speedtest run 52909931673: doctor and gate pass, 540p30 and 1080p30 timed, slices join 60+60=120 frames, --jobs tested; report in repo and vault.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P2",
+      "name": "Painter, faces, rig",
+      "status": "in_progress",
+      "notes": "Earlier Actions rendered but publisher rejected the unfiltered renderer log. Preview job now publishes only original output and status; no preview pass is claimed yet.",
+      "next_action": "Run fixed preview, confirm renderer gate and measured video duration, then inspect frames."
+    },
+    {
+      "id": "P3",
+      "name": "Faces, proportions, tint, cast",
+      "status": "blocked",
+      "notes": "Faces redrawn 2026-12-31 to Victor's expression chart: 36 expressions, unit tests, sheets in docs/reviews (stand-in head). Done: tint.py (synthetic unit test only). Not done: proportions, 8 characters, crowd, fit to painter. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P4",
+      "name": "Inkville world",
+      "status": "blocked",
+      "notes": "Own painted layers for the episode's locations in world/props.py. Not done: engine scene helpers, four depth layers. BLOCKED on the CCS package.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P5",
+      "name": "Acting library",
+      "status": "blocked",
+      "notes": "BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P6",
+      "name": "Voice, timing, sound",
+      "status": "blocked",
+      "notes": "Done: voices, word timings, music, ducked mix (run 52911689214: 155 s, 151 wpm, -14.5 LUFS, -1.7 dBTP). Not done: mouth sync check, SFX. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P7",
+      "name": "Episode workflow",
+      "status": "blocked",
+      "notes": "Done: new_episode, plan_audit, asset_gap, qa, CHECKER.md with unit tests. Not done: make_stills, render.yml, dry run. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P8",
+      "name": "Test episode",
+      "status": "blocked",
+      "notes": "Stage 1 plan done 2026-12-31 (32 shots, audit PASS); sets, props and effects drawn and synthesised. Not done: cast, acting code, stills, render. BLOCKED: the CCS package cannot be read from the builder.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P9",
+      "name": "Publish",
+      "status": "blocked",
+      "notes": "Needs a rendered video (P8).",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P10",
+      "name": "Handover docs",
+      "status": "blocked",
+      "notes": "ARCHITECTURE, NEW_EPISODE and ASSETS are partial until the render path exists.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    }
+  ],
+  "queue": [
+    {
+      "id": "P0",
+      "title": "Setup and sources",
+      "status": "in_progress",
+      "notes": "Live SaltVault status, key retrieval and private vendor decryption verified. Separate SFX archive, reference review and architecture remain unverified.",
+      "next_action": "Inventory live vault and verify both encrypted vendor inputs."
+    },
+    {
+      "id": "P1",
+      "title": "Feasibility on Actions",
+      "status": "done",
+      "notes": "speedtest run 52909931673: doctor and gate pass, 540p30 and 1080p30 timed, slices join 60+60=120 frames, --jobs tested; report in repo and vault.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P2",
+      "title": "Painter, faces, rig",
+      "status": "in_progress",
+      "notes": "Earlier Actions rendered but publisher rejected the unfiltered renderer log. Preview job now publishes only original output and status; no preview pass is claimed yet.",
+      "next_action": "Run fixed preview, confirm renderer gate and measured video duration, then inspect frames."
+    },
+    {
+      "id": "P3",
+      "title": "Faces, proportions, tint, cast",
+      "status": "blocked",
+      "notes": "Faces redrawn 2026-12-31 to Victor's expression chart: 36 expressions, unit tests, sheets in docs/reviews (stand-in head). Done: tint.py (synthetic unit test only). Not done: proportions, 8 characters, crowd, fit to painter. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P4",
+      "title": "Inkville world",
+      "status": "blocked",
+      "notes": "Own painted layers for the episode's locations in world/props.py. Not done: engine scene helpers, four depth layers. BLOCKED on the CCS package.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P5",
+      "title": "Acting library",
+      "status": "blocked",
+      "notes": "BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P6",
+      "title": "Voice, timing, sound",
+      "status": "blocked",
+      "notes": "Done: voices, word timings, music, ducked mix (run 52911689214: 155 s, 151 wpm, -14.5 LUFS, -1.7 dBTP). Not done: mouth sync check, SFX. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P7",
+      "title": "Episode workflow",
+      "status": "blocked",
+      "notes": "Done: new_episode, plan_audit, asset_gap, qa, CHECKER.md with unit tests. Not done: make_stills, render.yml, dry run. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P8",
+      "title": "Test episode",
+      "status": "blocked",
+      "notes": "Stage 1 plan done 2026-12-31 (32 shots, audit PASS); sets, props and effects drawn and synthesised. Not done: cast, acting code, stills, render. BLOCKED: the CCS package cannot be read from the builder.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P9",
+      "title": "Publish",
+      "status": "blocked",
+      "notes": "Needs a rendered video (P8).",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    },
+    {
+      "id": "P10",
+      "title": "Handover docs",
+      "status": "blocked",
+      "notes": "ARCHITECTURE, NEW_EPISODE and ASSETS are partial until the render path exists.",
+      "next_action": "Preserve previous verified work; resume in queue order."
+    }
+  ],
+  "completed": [
+    "P1"
+  ],
+  "next_steps": [
+    "Victor: attach cartoon-cast-studio.zip to the chat, or allow *.blob.core.windows.net in the builder's network settings",
+    "Then: fit the new faces to the painter's head (P2/P3), extend the painter FACES list by overlay, resume the queue"
+  ],
+  "decisions": [
+    "blood-cast in the prompt is a typo for blockcast; block-reel is blockreel",
+    "All four credential values redacted in the repo prompt copy",
+    "Vault prompt copy restores the vault and Telegram values; the GitHub token stays redacted (not an Actions secret)",
+    "Do not replace CCS with an own renderer (the previous run did)",
+    "Render plan: 1080p30, 20 slices, jobs 1",
+    "Test story is a placeholder niche: keke-envelope",
+    "Faces: chart used as reference only, all shapes drawn from scratch; chart not committed",
+    "Faces: 25 named expressions plus engine and story names; heavier ink on dark skin",
+    "Did not move the CCS package through a public branch again (section 3.2)",
+    "shots.md is generated from plan/shots_src.txt; holds are marked",
+    "Own sets, props and synthetic effects instead of waiting for the package",
+    "Chat reference chart not saved: would have to pass through the public repo",
+    "Publish generated preview frames and explicit status only, never raw engine diagnostics. Limit ear tint to side blobs so white facial features are not selected as ears."
+  ],
+  "known_issues": [
+    "saltvault get fails on a stale message id; scripts/vault.py falls back to the caption",
+    "Faces and tint are unproven on real painter output",
+    "Script runs about 2.6 minutes, short of the 3-minute aim"
+  ],
+  "deployment": {
+    "urls": [],
+    "release_tag": "",
+    "secrets_expected": [
+      "SALTVAULT_API_KEY",
+      "TELEGRAM_API_ID",
+      "TELEGRAM_API_HASH"
+    ]
   },
-  {
-   "id": "P1",
-   "name": "Feasibility on Actions",
-   "status": "done",
-   "notes": "speedtest run 52909931673: doctor and gate pass, 540p30 and 1080p30 timed, slices join 60+60=120 frames, --jobs tested; report in repo and vault."
+  "gates": {
+    "ccs_runs_on_actions": true,
+    "style_lock_passed": false,
+    "render_plan_decided": true,
+    "episodes": {
+      "keke-envelope": {
+        "plan_complete": true,
+        "assets_closed": false,
+        "still_check_passed": false,
+        "final_review_done": false
+      }
+    },
+    "first_render_done": false
   },
-  {
-   "id": "P2",
-   "name": "Painter, faces, rig",
-   "status": "blocked",
-   "notes": "BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
+  "vault": {
+    "folders": [
+      "/inkcast/prompts",
+      "/inkcast/assets",
+      "/inkcast/renders",
+      "/inkcast/audio",
+      "/inkcast/plans",
+      "/inkcast/reviews"
+    ]
   },
-  {
-   "id": "P3",
-   "name": "Faces, proportions, tint, cast",
-   "status": "blocked",
-   "notes": "Faces redrawn 2026-12-31 to Victor's expression chart: 36 expressions, unit tests, sheets in docs/reviews (stand-in head). Done: tint.py (synthetic unit test only). Not done: proportions, 8 characters, crowd, fit to painter. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
-  },
-  {
-   "id": "P4",
-   "name": "Inkville world",
-   "status": "blocked",
-   "notes": "Own painted layers for the episode's locations in world/props.py. Not done: engine scene helpers, four depth layers. BLOCKED on the CCS package."
-  },
-  {
-   "id": "P5",
-   "name": "Acting library",
-   "status": "blocked",
-   "notes": "BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
-  },
-  {
-   "id": "P6",
-   "name": "Voice, timing, sound",
-   "status": "blocked",
-   "notes": "Done: voices, word timings, music, ducked mix (run 52911689214: 155 s, 151 wpm, -14.5 LUFS, -1.7 dBTP). Not done: mouth sync check, SFX. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
-  },
-  {
-   "id": "P7",
-   "name": "Episode workflow",
-   "status": "blocked",
-   "notes": "Done: new_episode, plan_audit, asset_gap, qa, CHECKER.md with unit tests. Not done: make_stills, render.yml, dry run. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
-  },
-  {
-   "id": "P8",
-   "name": "Test episode",
-   "status": "blocked",
-   "notes": "Stage 1 plan done 2026-12-31 (32 shots, audit PASS); sets, props and effects drawn and synthesised. Not done: cast, acting code, stills, render. BLOCKED: the CCS package cannot be read from the builder."
-  },
-  {
-   "id": "P9",
-   "name": "Publish",
-   "status": "blocked",
-   "notes": "Needs a rendered video (P8)."
-  },
-  {
-   "id": "P10",
-   "name": "Handover docs",
-   "status": "blocked",
-   "notes": "ARCHITECTURE, NEW_EPISODE and ASSETS are partial until the render path exists."
-  }
- ],
- "queue": [
-  {
-   "id": "P0",
-   "title": "Setup and sources",
-   "status": "blocked",
-   "notes": "Done and verified: rename to ink-cast, both archives uploaded and re-downloaded (SHA-256), blockreel deleted, guard (unit tests plus a real package file in CI), secrets set, fetch works in CI. Not done: reading the package and MIT refs, engine architecture notes. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
-  },
-  {
-   "id": "P1",
-   "title": "Feasibility on Actions",
-   "status": "done",
-   "notes": "speedtest run 52909931673: doctor and gate pass, 540p30 and 1080p30 timed, slices join 60+60=120 frames, --jobs tested; report in repo and vault."
-  },
-  {
-   "id": "P2",
-   "title": "Painter, faces, rig",
-   "status": "blocked",
-   "notes": "BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
-  },
-  {
-   "id": "P3",
-   "title": "Faces, proportions, tint, cast",
-   "status": "blocked",
-   "notes": "Faces redrawn 2026-12-31 to Victor's expression chart: 36 expressions, unit tests, sheets in docs/reviews (stand-in head). Done: tint.py (synthetic unit test only). Not done: proportions, 8 characters, crowd, fit to painter. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
-  },
-  {
-   "id": "P4",
-   "title": "Inkville world",
-   "status": "blocked",
-   "notes": "Own painted layers for the episode's locations in world/props.py. Not done: engine scene helpers, four depth layers. BLOCKED on the CCS package."
-  },
-  {
-   "id": "P5",
-   "title": "Acting library",
-   "status": "blocked",
-   "notes": "BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
-  },
-  {
-   "id": "P6",
-   "title": "Voice, timing, sound",
-   "status": "blocked",
-   "notes": "Done: voices, word timings, music, ducked mix (run 52911689214: 155 s, 151 wpm, -14.5 LUFS, -1.7 dBTP). Not done: mouth sync check, SFX. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
-  },
-  {
-   "id": "P7",
-   "title": "Episode workflow",
-   "status": "blocked",
-   "notes": "Done: new_episode, plan_audit, asset_gap, qa, CHECKER.md with unit tests. Not done: make_stills, render.yml, dry run. BLOCKED: the builder cannot read the CCS package. SaltVault, Telegram and *.blob.core.windows.net (Actions artifacts) are unreachable from its sandbox, and the licence forbids putting package files in the public repo."
-  },
-  {
-   "id": "P8",
-   "title": "Test episode",
-   "status": "blocked",
-   "notes": "Stage 1 plan done 2026-12-31 (32 shots, audit PASS); sets, props and effects drawn and synthesised. Not done: cast, acting code, stills, render. BLOCKED: the CCS package cannot be read from the builder."
-  },
-  {
-   "id": "P9",
-   "title": "Publish",
-   "status": "blocked",
-   "notes": "Needs a rendered video (P8)."
-  },
-  {
-   "id": "P10",
-   "title": "Handover docs",
-   "status": "blocked",
-   "notes": "ARCHITECTURE, NEW_EPISODE and ASSETS are partial until the render path exists."
-  }
- ],
- "completed": [
-  "P1"
- ],
- "next_steps": [
-  "Victor: attach cartoon-cast-studio.zip to the chat, or allow *.blob.core.windows.net in the builder's network settings",
-  "Then: fit the new faces to the painter's head (P2/P3), extend the painter FACES list by overlay, resume the queue"
- ],
- "decisions": [
-  "blood-cast in the prompt is a typo for blockcast; block-reel is blockreel",
-  "All four credential values redacted in the repo prompt copy",
-  "Vault prompt copy restores the vault and Telegram values; the GitHub token stays redacted (not an Actions secret)",
-  "Do not replace CCS with an own renderer (the previous run did)",
-  "Render plan: 1080p30, 20 slices, jobs 1",
-  "Test story is a placeholder niche: keke-envelope",
-  "Faces: chart used as reference only, all shapes drawn from scratch; chart not committed",
-  "Faces: 25 named expressions plus engine and story names; heavier ink on dark skin",
-  "Did not move the CCS package through a public branch again (section 3.2)",
-  "shots.md is generated from plan/shots_src.txt; holds are marked",
-  "Own sets, props and synthetic effects instead of waiting for the package",
-  "Chat reference chart not saved: would have to pass through the public repo"
- ],
- "known_issues": [
-  "saltvault get fails on a stale message id; scripts/vault.py falls back to the caption",
-  "Faces and tint are unproven on real painter output",
-  "Script runs about 2.6 minutes, short of the 3-minute aim"
- ],
- "deployment": {
-  "urls": [],
-  "release_tag": "",
-  "secrets_expected": [
-   "SALTVAULT_API_KEY",
-   "TELEGRAM_API_ID",
-   "TELEGRAM_API_HASH"
-  ]
- },
- "gates": {
-  "ccs_runs_on_actions": true,
-  "style_lock_passed": false,
-  "render_plan_decided": true,
-  "episodes": {
-   "keke-envelope": {
-    "plan_complete": true,
-    "assets_closed": false,
-    "still_check_passed": false,
-    "final_review_done": false
-   }
-  }
- },
- "vault": {
-  "folders": [
-   "/inkcast/prompts",
-   "/inkcast/assets",
-   "/inkcast/renders",
-   "/inkcast/audio",
-   "/inkcast/plans",
-   "/inkcast/reviews"
-  ]
- },
- "last_updated": "2026-12-31T08:00:00Z",
- "last_session_note": "Episode plan and own assets done; repo, plan, assets and reviews saved to SaltVault by save.yml"
+  "last_updated": "2026-12-31T12:01:53+00:00",
+  "last_session_note": "Verified live vault access and private vendor decryption. Fixed local eye-tint regression and the public preview log policy; preview evidence is pending."
 }

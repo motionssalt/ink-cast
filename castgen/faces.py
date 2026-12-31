@@ -177,6 +177,12 @@ def eye(p, x, y, e, s, side):
             p.dot(dx + r * .35, dy - r * .4, r * .25, WHITE)
         p.stroke(upper, p.line * (1.55 if e["top"][0] > -1 else 1.05))
         p.stroke(lower, p.line * .9)
+        # Close the tapered outline at both corners so skin tint cannot bleed in.
+        for corner in (0, -1):
+            a, b = upper[corner], lower[corner]
+            p.stroke([a, b], p.line, taper=1)
+            p.dot(*a, p.line * .45)
+            p.dot(*b, p.line * .45)
 
 
 def mouth(p, cx, y, kind, s):

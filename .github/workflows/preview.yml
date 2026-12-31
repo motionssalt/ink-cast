@@ -19,7 +19,21 @@ jobs:
       - env: {FILMS: '${{ inputs.films }}'}
         run: |
           mkdir -p /tmp/out; rc=0
-          for f in $FILMS; do IFS=: read -r n t v <<<"$f"; bash scripts/ci_preview.sh "$n" "$t" "$v" > "/tmp/run-$n.log" 2>&1 || rc=1; mkdir -p /tmp/out/$n; tail -c 6000 "/tmp/run-$n.log" > /tmp/out/$n/log.txt; done
+          read -r -a requests <<< "$FILMS"
+          for f in "${requests[@]}"; do
+            IFS=: read -r n t v <<< "$f"
+            [[ $n =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { rc=1; continue; }
+            raw=$(mktemp)
+            if bash scripts/ci_preview.sh "$n" "$t" "$v" > "$raw" 2>&1; then
+              printf 'Preview build: PASS\n' > "/tmp/out/$n/status.txt"
+            else
+              mkdir -p "/tmp/out/$n"
+              printf 'Preview build: FAIL\n' > "/tmp/out/$n/status.txt"
+              echo "Preview failed: $n"
+              rc=1
+            fi
+            rm -f "$raw"
+          done
           exit $rc
       - if: always()
         run: bash scripts/push_previews.sh

@@ -22,14 +22,20 @@ def skin_mask(rgb, alpha, blobs=1):
     ys, xs = np.where(core)
     height = ys.max() - ys.min()
     warm = (f[..., 0] - f[..., 2] >= 5) & (f[..., 0] - f[..., 2] <= 45) & (mx > 195)
+    left, right = xs.min(), xs.max()
+    edge_band = 0.2 * (right - left)
+    core_size = int(core.sum())
     for i, box in enumerate(ndimage.find_objects(labels)):
+        if box is None:
+            continue
         blob = labels[box] == i + 1
         size = int(blob.sum())
-        if i + 1 in keep or size < 40 or size > 0.06 * core.sum():
+        if i + 1 in keep or size < 40 or size > 0.06 * core_size:
             continue
         cy, cx = (box[0].start + box[0].stop) / 2, (box[1].start + box[1].stop) / 2
-        if (ys.min() + 0.3 * height < cy < ys.max() and xs.min() - 0.35 * height < cx < xs.max() + 0.35 * height
-                and warm[box][blob].mean() > 0.6):
+        near_side = (left - 0.35 * height < cx < left + edge_band or
+                     right - edge_band < cx < right + 0.35 * height)
+        if ys.min() + 0.3 * height < cy < ys.max() and near_side and warm[box][blob].mean() > 0.6:
             core[box] |= blob
     # take in the anti-aliased rim next to the ink, without crossing it
     rim = ndimage.binary_dilation(core, iterations=2) & (mx > 90) & ((mx - mn) / np.maximum(mx, 1) < 0.3) & (alpha > 8)
