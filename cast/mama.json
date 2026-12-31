@@ -1,0 +1,17 @@
+{
+ "id": "mama",
+ "shoes": "#2b2622",
+ "hair_color": "#1d1512",
+ "height": 1.0,
+ "width": 1.14,
+ "skirt": true,
+ "extras": [
+  "apron"
+ ],
+ "role": "market trader, mother",
+ "skin": "#7d4a2f",
+ "top": "#e8762c",
+ "bottom": "#1f8f95",
+ "hair": "gele",
+ "accent": "#c43f76"
+}

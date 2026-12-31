@@ -1,0 +1,17 @@
+{
+ "id": "tunde",
+ "shoes": "#2b2622",
+ "hair_color": "#1d1512",
+ "height": 1.07,
+ "width": 0.95,
+ "skirt": false,
+ "extras": [
+  "stripes"
+ ],
+ "role": "keke rider, young man",
+ "skin": "#6b3f2a",
+ "top": "#3d9b68",
+ "bottom": "#3b3f52",
+ "hair": "cap",
+ "accent": "#e9b535"
+}

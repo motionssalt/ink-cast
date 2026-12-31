@@ -1,0 +1,17 @@
+{
+ "id": "emeka",
+ "shoes": "#2b2622",
+ "hair_color": "#1d1512",
+ "height": 0.66,
+ "width": 0.8,
+ "skirt": false,
+ "extras": [
+  "stripes"
+ ],
+ "role": "small boy",
+ "skin": "#6b3f2a",
+ "top": "#d94f3d",
+ "bottom": "#44506b",
+ "hair": "short",
+ "accent": "#f0e6d2"
+}

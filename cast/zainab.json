@@ -1,0 +1,17 @@
+{
+ "id": "zainab",
+ "shoes": "#2b2622",
+ "hair_color": "#1d1512",
+ "height": 1.02,
+ "width": 0.9,
+ "skirt": false,
+ "extras": [
+  "glasses"
+ ],
+ "role": "young professional",
+ "skin": "#a56c45",
+ "top": "#2f7dc0",
+ "bottom": "#f0e6d2",
+ "hair": "afro",
+ "accent": "#2f7dc0"
+}
